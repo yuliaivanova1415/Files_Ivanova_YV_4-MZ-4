@@ -6,7 +6,7 @@
 - **Группа:** [номер группы]
 - **Год:** 2026
 
-Сайт на GitHub Pages: [ссылка появится после публикации]
+Сайт на GitHub Pages: [(https://yuliaivanova1415.github.io/Files_Ivanova_YV_4-MZ-4/)]
 
 ## Концепция
 

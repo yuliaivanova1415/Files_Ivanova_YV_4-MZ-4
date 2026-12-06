@@ -7,6 +7,7 @@
 - **Год:** 2026
 
 Сайт на GitHub Pages: [(https://yuliaivanova1415.github.io/Files_Ivanova_YV_4-MZ-4/)]
+Сайт на Figma: [https://www.figma.com/design/6WyAbjMjj6PEi8kRdO5c7k/%D0%A1%D0%B0%D0%B9%D1%82-%C2%AB%D0%92%D0%B7%D0%BB%D1%91%D1%82%D0%BD%D0%B0%D1%8F-%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%C2%BB?node-id=0-1&t=1OAEvP9GqvZr5TlF-1]
 
 ## Концепция
 

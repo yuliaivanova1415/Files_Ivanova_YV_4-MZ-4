@@ -1,0 +1,535 @@
+/* =========================================================
+   Бронирование (booking.html)
+   Раскладка — CSS Grid, мелкие блоки внутри — Flexbox.
+   ========================================================= */
+
+.booking-page__glow--first {
+  top: 300px;
+  left: -300px;
+  width: 700px;
+  height: 700px;
+}
+
+.booking-page__glow--second {
+  top: 1300px;
+  right: -240px;
+  width: 600px;
+  height: 600px;
+}
+
+/* ===== 1. Заголовок и этапы ===== */
+.booking-intro {
+  display: grid;
+  gap: 18px;
+  padding-top: 20px;
+}
+
+.booking-route {
+  margin-top: 8px;
+  padding: 24px 32px;
+  border-radius: 24px;
+}
+
+/* четыре этапа на одной линии маршрута */
+.booking-route__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* пунктир всего маршрута */
+.booking-route__list::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 18px;
+  right: calc(25% - 18px);
+  border-top: 2px dashed var(--color-line-dark);
+}
+
+/* пройденная часть — сплошная линия до текущего этапа */
+.booking-route__list::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 25%;
+  height: 4px;
+  border-radius: 4px;
+  background-color: var(--color-lagoon);
+}
+
+.booking-route__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.booking-route__point {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--color-line-dark);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: var(--color-white);
+}
+
+.booking-route__point .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.booking-route__step--done .booking-route__point {
+  border-color: var(--color-lagoon);
+  color: var(--color-white);
+  background-color: var(--color-lagoon);
+}
+
+.booking-route__step--current {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.booking-route__step--current .booking-route__point {
+  border: 0;
+  background-image: var(--gradient-sunset);
+  box-shadow: 0 0 0 6px rgba(255, 166, 110, 0.25);
+  animation: point-pulse 2s ease-in-out infinite;
+}
+
+@keyframes point-pulse {
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 166, 110, 0.12);
+  }
+}
+
+/* ===== 2. Основная сетка: форма + сводка ===== */
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  align-items: start;
+  gap: 28px;
+  padding-top: 28px;
+}
+
+.booking-form {
+  display: grid;
+  gap: 20px;
+}
+
+/* секция формы — fieldset с номером шага */
+.form-section {
+  display: grid;
+  gap: 22px;
+  padding: 36px;
+  border-radius: var(--radius-large);
+}
+
+.form-section__legend {
+  display: flex;
+  float: left; /* чтобы legend участвовал в сетке как обычный блок */
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.form-section__number {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-white);
+  background-color: var(--color-ink);
+}
+
+.form-section__hint {
+  margin-top: -8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.option-group {
+  display: grid;
+  gap: 12px;
+}
+
+.option-group__title {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* карточка-переключатель: настоящий radio + свой кружок */
+.option-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1.5px solid var(--color-line);
+  border-radius: 18px;
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.option-card:hover {
+  border-color: #9fb4b3;
+}
+
+.option-card:has(.option-card__input:checked) {
+  border-color: var(--color-lagoon);
+  box-shadow: 0 0 0 4px rgba(15, 124, 122, 0.12);
+}
+
+.option-card:has(.option-card__input:focus-visible) {
+  outline: 3px solid #ff9a6e;
+  outline-offset: 3px;
+}
+
+.option-card__input {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid #9fb4b3;
+  border-radius: 50%;
+  appearance: none;
+  cursor: pointer;
+  transition: border-width 0.2s, border-color 0.2s;
+}
+
+.option-card__input:checked {
+  border: 6px solid var(--color-lagoon);
+}
+
+.option-card__input:focus-visible {
+  outline: none;
+}
+
+.option-card__title {
+  padding-right: 28px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.option-card__text {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.option-card__price {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-lagoon);
+}
+
+.option-card__sum {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* способ оплаты — радиокнопки в виде «чипов» */
+.pay-methods {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pay-methods__title {
+  margin-right: 6px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.pay-methods__item input:checked + .chip {
+  border-color: var(--color-ink);
+  color: var(--color-white);
+  background-color: var(--color-ink);
+}
+
+.pay-methods__item input:focus-visible + .chip {
+  outline: 3px solid #ff9a6e;
+  outline-offset: 3px;
+}
+
+.consents {
+  display: grid;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.consents__error {
+  font-size: 14px;
+  color: #b3261e;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.form-actions__text-short {
+  display: none;
+}
+
+/* ===== 3. Сводка заказа ===== */
+.order-summary {
+  position: sticky;
+  top: 20px;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  background-color: var(--color-white);
+  box-shadow: 0 30px 80px rgba(11, 34, 39, 0.12);
+}
+
+.order-summary__photo {
+  position: relative;
+  height: 180px;
+}
+
+.order-summary__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.order-summary__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 24, 28, 0) 30%, rgba(6, 24, 28, 0.75) 100%);
+}
+
+.order-summary__caption {
+  position: absolute;
+  z-index: 1;
+  left: 24px;
+  right: 24px;
+  bottom: 18px;
+  display: grid;
+  gap: 2px;
+  color: var(--color-white);
+}
+
+.order-summary__title {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.order-summary__hotel {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.order-summary__body {
+  display: grid;
+  gap: 16px;
+  padding: 22px 26px 26px;
+}
+
+.trip-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.trip-facts__item {
+  display: grid;
+  gap: 2px;
+}
+
+.trip-facts dt {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.trip-facts dd {
+  margin: 0;
+}
+
+.order-summary__perforation {
+  margin: 2px -26px;
+}
+
+.order-summary__perforation::before {
+  left: -10px;
+}
+
+.order-summary__perforation::after {
+  right: -10px;
+}
+
+.summary-lines {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.summary-lines__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary-lines__row[hidden] {
+  display: none;
+}
+
+.summary-lines dt {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.summary-lines dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.order-summary__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.order-summary__total strong {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.guarantees {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  color: #0f5755;
+  background-color: var(--color-lagoon-tint);
+}
+
+.guarantees__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guarantees__item .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 1100px) {
+  /* сводка поднимается над формой */
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .order-summary {
+    position: static;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .booking-route {
+    padding: 20px 22px 48px;
+  }
+
+  /* на телефоне подписываем только текущий этап */
+  .booking-route__label {
+    display: none;
+  }
+
+  .booking-route__step--current .booking-route__label {
+    position: absolute;
+    top: 46px;
+    left: 18px;
+    display: block;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  .form-section {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .form-section__legend {
+    font-size: 22px;
+  }
+
+  .form-grid--two,
+  .form-grid--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .form-actions__text-long {
+    display: none;
+  }
+
+  .form-actions__text-short {
+    display: inline;
+  }
+
+  .order-summary__body {
+    padding: 20px 22px 22px;
+  }
+
+  .order-summary__perforation {
+    margin-inline: -22px;
+  }
+}

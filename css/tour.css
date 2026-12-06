@@ -1,0 +1,764 @@
+/* =========================================================
+   Страница тура (tour.html)
+   Сетка и утилиты — Bootstrap 5 (требование ТЗ),
+   галерея — готовый слайдер Swiper, окно вопроса — Bootstrap Modal.
+   Здесь только оформление под дизайн.
+   ========================================================= */
+
+/* ---------- Пятна свечения ---------- */
+.tour-page__glow--first {
+  top: 200px;
+  right: -260px;
+  width: 640px;
+  height: 640px;
+}
+
+.tour-page__glow--second {
+  top: 900px;
+  left: -300px;
+  width: 700px;
+  height: 700px;
+}
+
+.tour-page__glow--third {
+  top: 2600px;
+  left: 30%;
+  width: 700px;
+  height: 700px;
+}
+
+/* ===== 1. Заголовок ===== */
+.tour-intro {
+  padding-top: 20px;
+}
+
+.tour-intro__title {
+  max-width: 900px;
+}
+
+.tour-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.tour-meta__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-ink);
+}
+
+.tour-meta__rating strong {
+  font-weight: 600;
+}
+
+.tour-meta__star {
+  width: 16px;
+  height: 16px;
+  color: #ffa66e;
+}
+
+.tour-meta__link {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tour-intro__action {
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tour-intro__action .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* «В избранном» — сердечко закрашивается */
+.tour-intro__action[aria-pressed="true"] .icon {
+  fill: #ff8a7a;
+  stroke: #ff8a7a;
+}
+
+/* ===== 2. Галерея ===== */
+.tour-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 28px;
+}
+
+.gallery-slider {
+  height: 532px;
+  border-radius: var(--radius-large);
+  background-color: var(--color-ink);
+}
+
+.gallery-slider__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-slider__bar {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gallery-slider__counter {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-white);
+  background-color: rgba(11, 34, 39, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+/* превью справа от слайдера */
+.gallery-preview {
+  position: relative;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: var(--color-ink);
+}
+
+.gallery-preview__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s, opacity 0.3s;
+}
+
+.gallery-preview:hover .gallery-preview__image {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.gallery-preview__label {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+.gallery-preview__label .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* миниатюры */
+.gallery-thumbs {
+  width: 100%;
+}
+
+.gallery-thumbs__slide {
+  height: 72px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-small);
+  overflow: hidden;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.gallery-thumbs__slide:hover {
+  opacity: 1;
+}
+
+/* активную миниатюру Swiper помечает своим классом */
+.gallery-thumbs__slide.swiper-slide-thumb-active {
+  border-color: var(--color-ink);
+  opacity: 1;
+}
+
+.gallery-thumbs__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== 3. Описание тура ===== */
+.tour-details {
+  padding-top: 40px;
+}
+
+.fact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 20px;
+  border-radius: var(--radius-medium);
+}
+
+.fact-card__icon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-lagoon);
+  stroke-width: 1.8;
+}
+
+.fact-card__icon--plane {
+  transform: rotate(45deg);
+}
+
+.fact-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fact-card__text {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* белые «стеклянные» секции */
+.tour-section {
+  padding: 36px;
+  border-radius: var(--radius-large);
+}
+
+.tour-section__title {
+  margin-bottom: 14px;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+#tour-reviews .tour-section__title,
+#hotel-title {
+  margin-bottom: 0;
+}
+
+.tour-section__caption {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.tour-section__lead {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+/* программа по дням — вертикальная «трасса» */
+.program {
+  margin-top: 14px;
+}
+
+.program__day {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  padding-bottom: 26px;
+}
+
+.program__day:last-child {
+  padding-bottom: 0;
+}
+
+.program__when {
+  flex: 0 0 96px;
+  padding-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-lagoon);
+}
+
+.program__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 28px;
+}
+
+/* кружок-точка маршрута */
+.program__info::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--color-lagoon);
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+/* пунктир до следующего дня */
+.program__day:not(:last-child) .program__info::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: -26px;
+  left: 6px;
+  border-left: 1.5px dashed var(--color-line-dark);
+}
+
+.program__title {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.program__text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* включено / не включено */
+.included-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.included-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.included-list__icon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-lagoon);
+  stroke-width: 2.2;
+}
+
+.included-list--excluded .included-list__item {
+  color: var(--color-text-muted);
+}
+
+.included-list--excluded .included-list__icon {
+  color: #9fb4b3;
+}
+
+.hotel-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.tour-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.tour-rating__value {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.short-review {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 22px;
+  border-radius: 20px;
+  background-color: var(--color-white);
+}
+
+.short-review__text {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.short-review__author {
+  margin-top: auto;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.short-review__author strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ===== 4. Карточка бронирования ===== */
+.booking-widget-column {
+  position: sticky;
+  top: 20px;
+}
+
+.booking-widget {
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  background-color: var(--color-white);
+  box-shadow: 0 30px 80px rgba(11, 34, 39, 0.12);
+}
+
+.booking-widget__pass {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 28px;
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--color-ink);
+}
+
+.booking-widget__glow {
+  top: -120px;
+  right: -100px;
+  width: 260px;
+  height: 260px;
+  filter: blur(50px);
+}
+
+.booking-widget__label,
+.booking-widget__cities {
+  position: relative;
+  font-size: 13px;
+  color: #afc3c5;
+}
+
+.booking-widget__route {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.booking-widget__line {
+  flex: 1;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.4);
+}
+
+.booking-widget__plane {
+  color: #ffa66e;
+}
+
+.booking-widget__cities {
+  display: flex;
+  justify-content: space-between;
+}
+
+.booking-widget__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 28px 28px;
+}
+
+/* перфорация по всей ширине карточки */
+.booking-widget__perforation {
+  margin: 4px -28px;
+  border-color: #d6e2e1;
+}
+
+/* полукруглые «вырезы» талона прямо по краям карточки */
+.booking-widget__perforation::before {
+  left: -10px;
+}
+
+.booking-widget__perforation::after {
+  right: -10px;
+}
+
+/* счётчик туристов − 2 + */
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.counter__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.counter__title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.counter__hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.counter__controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.counter__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--color-line);
+  border-radius: 12px;
+  background-color: var(--color-white);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.counter__button:hover {
+  border-color: var(--color-ink);
+}
+
+.counter__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.counter__button .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+
+.counter__value {
+  min-width: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* строки расчёта цены */
+.price-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.price-lines__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.price-lines__row[hidden] {
+  display: none;
+}
+
+.price-lines dt {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.price-lines dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.booking-widget__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.booking-widget__total strong {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.booking-widget__prepay {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--color-lagoon-dark);
+  background-color: var(--color-lagoon-tint);
+}
+
+/* ===== 5. Похожие туры ===== */
+.similar-tours {
+  padding-top: 100px;
+}
+
+/* ===== 6. Модальное окно вопроса (поверх стилей Bootstrap) ===== */
+.question-modal .modal-dialog {
+  max-width: 520px;
+}
+
+.question-modal__content {
+  position: relative;
+  padding: 36px;
+  border: 0;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+}
+
+.question-modal__glow {
+  top: -160px;
+  right: -140px;
+  width: 300px;
+  height: 300px;
+  filter: blur(60px);
+}
+
+.question-modal__close {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 18px;
+  background-color: #eef4f3;
+}
+
+.question-modal__title {
+  padding-right: 56px;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.question-form,
+.question-success {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.question-form__agree {
+  font-size: 14px;
+}
+
+.question-success {
+  align-items: flex-start;
+  padding: 12px 0;
+}
+
+.question-success[hidden] {
+  display: none;
+}
+
+.question-success__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background-image: var(--gradient-sunset);
+}
+
+.question-success__icon .icon {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.4;
+}
+
+/* затемнение фона под окном — в цвет сайта */
+.modal-backdrop.show {
+  opacity: 1;
+  background-color: rgba(6, 24, 28, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 991.98px) {
+  /* на планшете карточка брони — над описанием и не «липнет»*/
+  .booking-widget-column {
+    position: static;
+  }
+
+  .gallery-slider {
+    height: 440px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-slider {
+    height: 300px;
+    border-radius: 22px;
+  }
+
+  .gallery-thumbs__slide {
+    height: 56px;
+  }
+
+  .tour-section {
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .tour-section__title {
+    font-size: 26px;
+  }
+
+  .program__day {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .program__when {
+    flex-basis: auto;
+  }
+
+  .program__day:not(:last-child) .program__info::after {
+    bottom: -26px;
+  }
+
+  .booking-widget__form {
+    padding: 22px 20px 24px;
+  }
+
+  .booking-widget__perforation {
+    margin-inline: -20px;
+  }
+
+  .similar-tours {
+    padding-top: 72px;
+  }
+
+  /* окно вопроса выезжает снизу, как «шторка» */
+  .question-modal .modal-dialog {
+    align-items: flex-end;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  .question-modal__content {
+    padding: 28px 20px;
+    border-radius: 28px 28px 0 0;
+  }
+}

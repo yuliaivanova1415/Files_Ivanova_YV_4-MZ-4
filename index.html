@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Взлётная полоса — туры из Санкт-Петербурга</title>
+  <meta name="description" content="Готовые туры из Санкт-Петербурга с перелётом, отелем и трансфером. Онлайн-бронирование за пять минут и электронный посадочный талон.">
+  <link rel="icon" href="img/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body id="top">
+  <svg class="visually-hidden" aria-hidden="true">
+  <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="icon-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+  <symbol id="icon-card" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="m22 3-9.5 18-2.5-8-8-2.5z"/><path d="m22 3-12 10"/></symbol>
+  <symbol id="icon-plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+</svg>
+
+  <header class="site-header site-header--on-photo">
+    <div class="container site-header__inner">
+      <a class="logo" href="#top" aria-label="Взлётная полоса — на главную">
+        <img class="logo__image" src="img/icons/logo.svg" width="40" height="40" alt="">
+        <span class="logo__text">Взлётная полоса</span>
+      </a>
+      <nav class="main-nav" aria-label="Основное меню">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="catalog.html">Туры</a></li>
+          <li><a class="main-nav__link" href="#tours">Направления</a></li>
+          <li><a class="main-nav__link" href="#how">Как забронировать</a></li>
+          <li><a class="main-nav__link" href="#reviews">Отзывы</a></li>
+          <li><a class="main-nav__link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <a class="header-phone" href="tel:88000000000"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>8 800 000-00-00</a>
+        <button class="burger-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="#icon-burger"></use></svg></button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="glow glow--teal mobile-menu__glow mobile-menu__glow--left"></div>
+      <div class="glow glow--peach mobile-menu__glow mobile-menu__glow--right"></div>
+      <div class="mobile-menu__header">
+        <a class="logo" href="#top">
+          <img class="logo__image" src="img/icons/logo.svg" width="36" height="36" alt="">
+          <span class="logo__text">Взлётная полоса</span>
+        </a>
+        <button class="mobile-menu__close" type="button" aria-label="Закрыть меню"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Мобильное меню">
+        <ul>
+          <li><a class="mobile-menu__link" href="catalog.html">Туры <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="#tours">Направления <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="#how">Как забронировать <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="#reviews">Отзывы <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="#contacts">Контакты <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__footer">
+        <a class="mobile-menu__phone" href="tel:88000000000">
+          <span class="mobile-menu__phone-hint">Ежедневно, 9:00–21:00</span>
+          <span class="mobile-menu__phone-number">8 800 000-00-00</span>
+        </a>
+        <div class="mobile-menu__messengers">
+          <a class="messenger-link" href="https://t.me/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg>Telegram</a>
+          <a class="messenger-link" href="https://wa.me/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>WhatsApp</a>
+        </div>
+        <a class="button button--sunset button--large" href="catalog.html">Подобрать тур</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page home-page">
+    <div class="glow glow--teal home-page__glow home-page__glow--first"></div>
+    <div class="glow glow--peach home-page__glow home-page__glow--second"></div>
+    <div class="glow glow--sky home-page__glow home-page__glow--third"></div>
+    <div class="glow glow--teal home-page__glow home-page__glow--fourth"></div>
+
+    <!-- ===== Первый экран: слайдер направлений и поиск ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__frame">
+        <div class="hero__slides">
+          <img class="hero__slide hero__slide--active" src="img/hero/phuket.jpg" width="1800" height="1349" alt="Бухта Майя с бирюзовой водой и скалами, Таиланд">
+          <img class="hero__slide" src="img/hero/altai.jpg" width="1800" height="1013" alt="Снежные вершины и хвойный лес Горного Алтая">
+          <img class="hero__slide" src="img/hero/dubai.jpg" width="1800" height="1200" alt="Небоскрёбы Дубай Марины на закате">
+        </div>
+        <div class="hero__overlay"></div>
+
+        <div class="container hero__content">
+          <div class="hero__text">
+            <h1 class="hero__title" id="hero-title">Туда, где&nbsp;хочется быть</h1>
+            <p class="hero__lead">Готовые туры с перелётом, отелем и трансфером. Бронируете онлайн за пять минут — посадочный талон приходит на почту.</p>
+          </div>
+
+          <!-- мини-талон текущего слайда -->
+          <div class="hero-pass">
+            <div class="hero-pass__info">
+              <span class="hero-pass__label">Сейчас на экране</span>
+              <span class="hero-pass__city" aria-live="polite">Пхукет, Таиланд</span>
+              <span class="hero-pass__route">LED<span class="hero-pass__line"></span><span class="hero-pass__code">HKT</span></span>
+            </div>
+            <div class="hero-pass__controls">
+              <button class="hero-pass__button" type="button" data-slider="prev" aria-label="Предыдущее направление"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+              <button class="hero-pass__button" type="button" data-slider="next" aria-label="Следующее направление"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__dots" role="group" aria-label="Выбор слайда">
+          <button class="hero__dot hero__dot--active" type="button" aria-label="Слайд 1: Пхукет"></button>
+          <button class="hero__dot" type="button" aria-label="Слайд 2: Горный Алтай"></button>
+          <button class="hero__dot" type="button" aria-label="Слайд 3: Дубай"></button>
+        </div>
+
+        <!-- поиск тура -->
+        <form class="container search-form" action="catalog.html" method="get" aria-label="Поиск тура">
+          <div class="search-form__fields">
+            <label class="search-form__field">
+              <span class="search-form__label">Откуда</span>
+              <input class="search-form__input" type="text" name="from" value="Санкт-Петербург" autocomplete="off">
+            </label>
+            <label class="search-form__field">
+              <span class="search-form__label">Куда</span>
+              <input class="search-form__input" type="text" name="to" placeholder="Страна или курорт" autocomplete="off">
+            </label>
+            <label class="search-form__field">
+              <span class="search-form__label">Даты вылета</span>
+              <input class="search-form__input" type="text" name="dates" placeholder="12–22 декабря" autocomplete="off">
+            </label>
+            <label class="search-form__field">
+              <span class="search-form__label">Туристы</span>
+              <input class="search-form__input" type="text" name="tourists" placeholder="2 взрослых" autocomplete="off">
+            </label>
+          </div>
+          <div class="search-form__submit">
+            <button class="button button--sunset button--large search-form__button" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>Найти туры</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Преимущества ===== -->
+    <section class="container benefits" aria-label="Почему с нами удобно">
+      <ul class="benefits__list">
+        <li class="benefits__item">
+          <svg class="icon benefits__icon" aria-hidden="true"><use href="#icon-ticket"></use></svg>
+          <p class="benefits__text"><strong>Один ваучер на всё.</strong> Перелёт, отель, трансфер и страховка в одном бронировании.</p>
+        </li>
+        <li class="benefits__item">
+          <svg class="icon benefits__icon" aria-hidden="true"><use href="#icon-card"></use></svg>
+          <p class="benefits__text"><strong>Оплата частями.</strong> Бронь за 20% стоимости, остаток — до вылета.</p>
+        </li>
+        <li class="benefits__item">
+          <svg class="icon benefits__icon" aria-hidden="true"><use href="#icon-chat"></use></svg>
+          <p class="benefits__text"><strong>Менеджер на связи.</strong> Отвечаем в Telegram и WhatsApp всё время поездки.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Популярные направления ===== -->
+    <section class="container destinations" id="tours" aria-labelledby="destinations-title">
+      <div class="section-heading">
+        <h2 class="section-title destinations__title" id="destinations-title">Куда летят этой зимой</h2>
+        <p class="section-heading__text">Вылет из Санкт-Петербурга. Цена за человека при двухместном размещении — перелёт, отель и трансфер уже включены.</p>
+      </div>
+
+      <div class="destinations__layout">
+        <div class="destinations__row">
+          <a class="destination-card destination-card--large" href="tour.html?tour=phuket">
+            <img class="destination-card__image" src="img/tours/phuket.jpg" width="900" height="623" alt="Лодки длиннохвостки у скалы на пляже Таиланда" loading="lazy">
+            <span class="destination-card__top">
+              <span class="destination-card__tag">Пляжный отдых</span>
+              <span class="destination-card__nights">12 ночей</span>
+            </span>
+            <span class="destination-card__info">
+              <span class="destination-card__title">Пхукет, Таиланд</span>
+              <span class="destination-card__meta">Kata Beach Resort 4★ · завтраки</span>
+            </span>
+            <span class="destination-card__ticket">
+              <span class="destination-card__price-block">
+                <span class="destination-card__route">LED<span class="destination-card__dash"></span><svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg><span class="destination-card__dash"></span>HKT</span>
+                <span class="destination-card__price">от <strong>148 900 ₽</strong> / чел.</span>
+              </span>
+              <span class="arrow-badge destination-card__arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+            </span>
+          </a>
+
+          <div class="destinations__group">
+            <a class="destination-card" href="tour.html?tour=altai">
+              <img class="destination-card__image" src="img/tours/altai.jpg" width="900" height="562" alt="Луга и снежный хребет Алтая" loading="lazy">
+              <span class="destination-card__top">
+                <span class="destination-card__tag">Горы</span>
+                <span class="destination-card__nights">7 ночей</span>
+              </span>
+              <span class="destination-card__info">
+                <span class="destination-card__title">Горный Алтай</span>
+                <span class="destination-card__meta">Эко-отель у Катуни</span>
+              </span>
+              <span class="destination-card__ticket">
+                <span class="destination-card__price-block">
+                  <span class="destination-card__route">LED<span class="destination-card__dash"></span><svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg><span class="destination-card__dash"></span>RGK</span>
+                  <span class="destination-card__price">от <strong>56 300 ₽</strong> / чел.</span>
+                </span>
+                <span class="arrow-badge destination-card__arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </span>
+            </a>
+
+            <a class="destination-card" href="tour.html?tour=antalya">
+              <img class="destination-card__image" src="img/tours/antalya.jpg" width="900" height="600" alt="Пляж Коньяалты и горы Анталии" loading="lazy">
+              <span class="destination-card__top">
+                <span class="destination-card__tag">С детьми</span>
+                <span class="destination-card__nights">7 ночей</span>
+              </span>
+              <span class="destination-card__info">
+                <span class="destination-card__title">Анталья, Турция</span>
+                <span class="destination-card__meta">Lara Family Club 5★ · всё включено</span>
+              </span>
+              <span class="destination-card__ticket">
+                <span class="destination-card__price-block">
+                  <span class="destination-card__route">LED<span class="destination-card__dash"></span><svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg><span class="destination-card__dash"></span>AYT</span>
+                  <span class="destination-card__price">от <strong>74 500 ₽</strong> / чел.</span>
+                </span>
+                <span class="arrow-badge destination-card__arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </span>
+            </a>
+
+            <a class="destination-card" href="tour.html?tour=baikal">
+              <img class="destination-card__image" src="img/tours/baikal.jpg" width="900" height="601" alt="Прозрачный лёд Байкала с трещинами" loading="lazy">
+              <span class="destination-card__top">
+                <span class="destination-card__tag">Зимний Байкал</span>
+                <span class="destination-card__nights">6 ночей</span>
+              </span>
+              <span class="destination-card__info">
+                <span class="destination-card__title">Байкал, Листвянка</span>
+                <span class="destination-card__meta">Отель с видом на озеро</span>
+              </span>
+              <span class="destination-card__ticket">
+                <span class="destination-card__price-block">
+                  <span class="destination-card__route">LED<span class="destination-card__dash"></span><svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg><span class="destination-card__dash"></span>IKT</span>
+                  <span class="destination-card__price">от <strong>61 800 ₽</strong> / чел.</span>
+                </span>
+                <span class="arrow-badge destination-card__arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </span>
+            </a>
+
+            <a class="destination-card" href="tour.html?tour=dubai-marina">
+              <img class="destination-card__image" src="img/tours/dubai-marina.jpg" width="900" height="600" alt="Небоскрёбы и яхты Дубай Марины" loading="lazy">
+              <span class="destination-card__top">
+                <span class="destination-card__tag">Город и пляж</span>
+                <span class="destination-card__nights">7 ночей</span>
+              </span>
+              <span class="destination-card__info">
+                <span class="destination-card__title">Дубай, ОАЭ</span>
+                <span class="destination-card__meta">Marina View 4★ · завтраки</span>
+              </span>
+              <span class="destination-card__ticket">
+                <span class="destination-card__price-block">
+                  <span class="destination-card__route">LED<span class="destination-card__dash"></span><svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg><span class="destination-card__dash"></span>DXB</span>
+                  <span class="destination-card__price">от <strong>98 200 ₽</strong> / чел.</span>
+                </span>
+                <span class="arrow-badge destination-card__arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="destinations__row">
+          <a class="destination-card" href="tour.html?tour=bentota">
+            <img class="destination-card__image" src="img/tours/bentota.jpg" width="900" height="601" alt="Пальма и океанский пляж Бентоты" loading="lazy">
+            <span class="destination-card__top">
+              <span class="destination-card__tag">Экзотика</span>
+              <span class="destination-card__nights">10 ночей</span>
+            </span>
+            <span class="destination-card__info">
+              <span class="destination-card__title">Бентота, Шри-Ланка</span>
+              <span class="destination-card__meta">Bentota Palms 4★ · полупансион</span>
+            </span>
+            <span class="destination-card__ticket">
+              <span class="destination-card__price-block">
+                <span class="destination-card__route">LED<span class="destination-card__dash"></span><svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg><span class="destination-card__dash"></span>CMB</span>
+                <span class="destination-card__price">от <strong>132 600 ₽</strong> / чел.</span>
+              </span>
+              <span class="arrow-badge destination-card__arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+            </span>
+          </a>
+
+          <!-- плитка «Все направления» -->
+          <div class="catalog-promo">
+            <div class="glow glow--teal catalog-promo__glow catalog-promo__glow--left"></div>
+            <div class="glow glow--peach catalog-promo__glow catalog-promo__glow--right"></div>
+            <div class="catalog-promo__text">
+              <h3 class="catalog-promo__title">Все направления и даты</h3>
+              <p class="catalog-promo__description">Море, горы и города — с вылетом из Петербурга. Фильтры по бюджету, датам и количеству ночей.</p>
+              <ul class="catalog-promo__chips" aria-label="Ещё направления">
+                <li><a class="catalog-promo__chip" href="catalog.html">Сочи</a></li>
+                <li><a class="catalog-promo__chip" href="catalog.html">Калининград</a></li>
+                <li><a class="catalog-promo__chip" href="catalog.html">Египет</a></li>
+                <li><a class="catalog-promo__chip" href="catalog.html">Вьетнам</a></li>
+                <li><a class="catalog-promo__chip" href="catalog.html">Мальдивы</a></li>
+                <li><a class="catalog-promo__chip" href="catalog.html">Грузия</a></li>
+                <li><a class="catalog-promo__chip" href="catalog.html">Кавказские Минводы</a></li>
+              </ul>
+            </div>
+            <div class="catalog-promo__side">
+              <div class="catalog-promo__collage" aria-hidden="true">
+                <img class="catalog-promo__photo catalog-promo__photo--left" src="img/tours/altai.jpg" width="900" height="562" alt="" loading="lazy">
+                <img class="catalog-promo__photo catalog-promo__photo--right" src="img/tours/dubai-marina.jpg" width="900" height="600" alt="" loading="lazy">
+                <img class="catalog-promo__photo catalog-promo__photo--center" src="img/tours/phuket.jpg" width="900" height="623" alt="" loading="lazy">
+              </div>
+              <a class="button button--sunset" href="catalog.html">Открыть каталог <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Как забронировать: 4 шага ===== -->
+    <section class="container how-to" id="how" aria-labelledby="how-title">
+      <div class="section-heading">
+        <h2 class="section-title how-to__title" id="how-title">Четыре шага до посадочного талона</h2>
+        <p class="section-heading__text">Всё бронирование — онлайн и примерно за пять минут. Звонить и ехать в офис не нужно.</p>
+      </div>
+
+      <div class="how-to__body">
+        <svg class="how-to__flight-path" viewBox="0 0 1360 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M40 50 C 300 -10, 520 60, 700 22 S 1100 -6, 1320 30"/>
+        </svg>
+
+        <ol class="steps">
+          <li class="step-card">
+            <div class="step-card__preview" aria-hidden="true">
+              <div class="mock-search">
+                <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                <span>Пху<span class="mock-search__cursor"></span></span>
+              </div>
+              <div class="mock-suggest">
+                <span class="mock-suggest__item mock-suggest__item--active"><span><b>Пху</b>кет, Таиланд</span><span class="mock-suggest__code">HKT</span></span>
+                <span class="mock-suggest__item"><span><b>Пху</b> Куок, Вьетнам</span><span>PQC</span></span>
+              </div>
+            </div>
+            <div class="step-card__text">
+              <span class="step-card__number">Шаг 1</span>
+              <h3 class="card-title">Выберите направление</h3>
+              <p class="step-card__description">Начните вводить страну или курорт — подскажем варианты.</p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-card__preview" aria-hidden="true">
+              <div class="mock-hotel">
+                <img class="mock-hotel__image" src="img/tours/phuket.jpg" width="52" height="52" alt="" loading="lazy">
+                <span class="mock-hotel__info"><b>Kata Beach 4★</b><span>12 ночей · завтраки</span></span>
+                <span class="mock-hotel__price">148 900 ₽</span>
+              </div>
+              <div class="mock-hotel mock-hotel--faded">
+                <img class="mock-hotel__image" src="img/tours/antalya.jpg" width="52" height="52" alt="" loading="lazy">
+                <span class="mock-hotel__info"><b>Lara Family 5★</b><span>7 ночей · всё включено</span></span>
+                <span class="mock-hotel__price">74 500 ₽</span>
+              </div>
+            </div>
+            <div class="step-card__text">
+              <span class="step-card__number">Шаг 2</span>
+              <h3 class="card-title">Сравните туры</h3>
+              <p class="step-card__description">Отели, питание и программа рядом — с фильтрами по цене и ночам.</p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-card__preview" aria-hidden="true">
+              <div class="mock-input mock-input--focused"><span class="mock-input__label">Имя и фамилия</span>Анна Смирнова</div>
+              <div class="mock-input"><span class="mock-input__label">Телефон</span>+7 921 000-00-00</div>
+              <div class="mock-tags">
+                <span class="mock-tags__item mock-tags__item--dark">2 взрослых</span>
+                <span class="mock-tags__item">1 ребёнок</span>
+                <span class="mock-tags__item">12–24 дек</span>
+              </div>
+            </div>
+            <div class="step-card__text">
+              <span class="step-card__number">Шаг 3</span>
+              <h3 class="card-title">Оформите бронь</h3>
+              <p class="step-card__description">Даты, туристы и контакты. Предоплата — от 20% стоимости.</p>
+            </div>
+          </li>
+
+          <li class="step-card step-card--dark">
+            <div class="glow glow--peach step-card__glow"></div>
+            <div class="step-card__preview" aria-hidden="true">
+              <div class="mini-pass">
+                <div class="mini-pass__main">
+                  <span class="mini-pass__label">Посадочный талон</span>
+                  <span class="mini-pass__route">LED<span class="mini-pass__line"></span>HKT</span>
+                  <span class="mini-pass__number">Бронь VP-48213 · 12 дек</span>
+                </div>
+                <div class="mini-pass__barcode"></div>
+              </div>
+            </div>
+            <div class="step-card__text">
+              <span class="step-card__number">Шаг 4</span>
+              <h3 class="card-title">Получите талон</h3>
+              <p class="step-card__description">Номер брони — сразу на экране, ваучер и документы — на почте.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Отзывы ===== -->
+    <section class="container reviews" id="reviews" aria-labelledby="reviews-title">
+      <h2 class="section-title reviews__title" id="reviews-title">Вернулись и рассказали</h2>
+      <div class="reviews__list">
+        <figure class="review-card">
+          <div class="review-card__header">
+            <img class="review-card__photo" src="img/tours/altai.jpg" width="64" height="64" alt="" loading="lazy">
+            <div class="review-card__meta">
+              <span class="review-card__trip">Алтай, июль 2026</span>
+              <span class="review-card__stars" role="img" aria-label="Оценка 5 из 5"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg></span>
+            </div>
+          </div>
+          <blockquote class="review-card__text">Бронировали за неделю до поездки — ваучер пришёл через пару минут, трансфер ждал в аэропорту. Эко-отель у Катуни оказался даже лучше, чем на фото.</blockquote>
+          <figcaption class="review-card__author">Марина Соколова</figcaption>
+        </figure>
+
+        <figure class="review-card">
+          <div class="review-card__header">
+            <img class="review-card__photo" src="img/tours/phuket.jpg" width="64" height="64" alt="" loading="lazy">
+            <div class="review-card__meta">
+              <span class="review-card__trip">Пхукет, март 2026</span>
+              <span class="review-card__stars" role="img" aria-label="Оценка 5 из 5"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg></span>
+            </div>
+          </div>
+          <blockquote class="review-card__text">Летели с двумя детьми. Менеджер в мессенджере помог поменять номер на семейный прямо во время отдыха — без доплат и долгих звонков.</blockquote>
+          <figcaption class="review-card__author">Дмитрий Ким</figcaption>
+        </figure>
+
+        <figure class="review-card">
+          <div class="review-card__header">
+            <img class="review-card__photo" src="img/tours/baikal.jpg" width="64" height="64" alt="" loading="lazy">
+            <div class="review-card__meta">
+              <span class="review-card__trip">Байкал, февраль 2026</span>
+              <span class="review-card__stars" role="img" aria-label="Оценка 5 из 5"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg></span>
+            </div>
+          </div>
+          <blockquote class="review-card__text">Удобно, что всё видно сразу: что включено, где отель, сколько ночей. Оплатили частями — для зимнего Байкала это очень кстати.</blockquote>
+          <figcaption class="review-card__author">Елена Андреева</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Заявка на подбор тура ===== -->
+    <section class="container callback" id="callback" aria-labelledby="callback-title">
+      <div class="callback__inner">
+        <div class="glow glow--teal callback__glow callback__glow--left"></div>
+        <div class="glow glow--peach callback__glow callback__glow--right"></div>
+        <div class="callback__text">
+          <h2 class="callback__title" id="callback-title">Подберём тур за вас</h2>
+          <p class="callback__description">Оставьте телефон — менеджер предложит варианты под ваши даты и бюджет и перезвонит в течение 15 минут.</p>
+        </div>
+        <form class="callback-form" id="callback-form" novalidate>
+          <label class="callback-form__field">
+            <span class="callback-form__label">Имя</span>
+            <input class="callback-form__input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="given-name" required>
+          </label>
+          <label class="callback-form__field">
+            <span class="callback-form__label">Телефон</span>
+            <input class="callback-form__input" type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+          </label>
+          <button class="button button--sunset button--large callback-form__button" type="submit">Перезвоните мне</button>
+          <p class="callback-form__message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__column site-footer__about">
+          <a class="logo" href="#top">
+            <img class="logo__image" src="img/icons/logo.svg" width="40" height="40" alt="">
+            <span class="logo__text">Взлётная полоса</span>
+          </a>
+          <p class="site-footer__text">Туры из Санкт-Петербурга по России и за рубеж с онлайн-бронированием и электронным ваучером.</p>
+        </div>
+        <nav class="site-footer__column" aria-label="Туристам">
+          <h2 class="site-footer__title">Туристам</h2>
+          <a class="site-footer__link" href="catalog.html">Каталог туров</a>
+          <a class="site-footer__link" href="#how">Как забронировать</a>
+          <a class="site-footer__link" href="booking.html">Оплата и возврат</a>
+          <a class="site-footer__link" href="tour.html">Визы и документы</a>
+        </nav>
+        <nav class="site-footer__column" aria-label="Компания">
+          <h2 class="site-footer__title">Компания</h2>
+          <a class="site-footer__link" href="#top">О нас</a>
+          <a class="site-footer__link" href="#reviews">Отзывы</a>
+          <a class="site-footer__link" href="#contacts">Политика конфиденциальности</a>
+        </nav>
+        <div class="site-footer__column">
+          <h2 class="site-footer__title">Контакты</h2>
+          <a class="site-footer__phone" href="tel:88000000000">8 800 000-00-00</a>
+          <a class="site-footer__link" href="mailto:hello@example.com">hello@example.com</a>
+          <span class="site-footer__link">Санкт-Петербург, [адрес офиса]</span>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 «Взлётная полоса». Учебный проект.</span>
+        <span>Фото: Unsplash</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирование тура на Пхукет — Взлётная полоса</title>
+  <meta name="description" content="Онлайн-бронирование тура на Пхукет: даты, номер, контакты и оплата — предоплата от 20%.">
+  <link rel="icon" href="img/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+  <svg class="visually-hidden" aria-hidden="true">
+  <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="icon-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="m22 3-9.5 18-2.5-8-8-2.5z"/><path d="m22 3-12 10"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="icon-shield-empty" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Взлётная полоса — на главную">
+        <img class="logo__image" src="img/icons/logo.svg" width="40" height="40" alt="">
+        <span class="logo__text">Взлётная полоса</span>
+      </a>
+      <nav class="main-nav" aria-label="Основное меню">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="catalog.html">Туры</a></li>
+          <li><a class="main-nav__link" href="index.html#tours">Направления</a></li>
+          <li><a class="main-nav__link" href="index.html#how">Как забронировать</a></li>
+          <li><a class="main-nav__link" href="index.html#reviews">Отзывы</a></li>
+          <li><a class="main-nav__link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <a class="header-phone" href="tel:88000000000"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>8 800 000-00-00</a>
+        <button class="burger-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="#icon-burger"></use></svg></button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="glow glow--teal mobile-menu__glow mobile-menu__glow--left"></div>
+      <div class="glow glow--peach mobile-menu__glow mobile-menu__glow--right"></div>
+      <div class="mobile-menu__header">
+        <a class="logo" href="index.html">
+          <img class="logo__image" src="img/icons/logo.svg" width="36" height="36" alt="">
+          <span class="logo__text">Взлётная полоса</span>
+        </a>
+        <button class="mobile-menu__close" type="button" aria-label="Закрыть меню"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Мобильное меню">
+        <ul>
+          <li><a class="mobile-menu__link" href="catalog.html">Туры <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="index.html#tours">Направления <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="index.html#how">Как забронировать <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="index.html#reviews">Отзывы <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="#contacts">Контакты <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__footer">
+        <a class="mobile-menu__phone" href="tel:88000000000">
+          <span class="mobile-menu__phone-hint">Ежедневно, 9:00–21:00</span>
+          <span class="mobile-menu__phone-number">8 800 000-00-00</span>
+        </a>
+        <div class="mobile-menu__messengers">
+          <a class="messenger-link" href="https://t.me/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg>Telegram</a>
+          <a class="messenger-link" href="https://wa.me/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>WhatsApp</a>
+        </div>
+        <a class="button button--sunset button--large" href="catalog.html">Подобрать тур</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page booking-page">
+    <div class="glow glow--teal booking-page__glow booking-page__glow--first"></div>
+    <div class="glow glow--peach booking-page__glow booking-page__glow--second"></div>
+
+    <!-- ===== Заголовок и этапы ===== -->
+    <section class="container booking-intro" aria-labelledby="booking-title">
+      <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="catalog.html">Туры</a></li>
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="tour.html?tour=phuket" data-summary="crumb">Пхукет</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Бронирование</li>
+        </ol>
+      </nav>
+
+      <h1 class="page-title" id="booking-title">Бронирование тура</h1>
+
+      <!-- этапы бронирования в виде маршрута -->
+      <div class="booking-route glass-panel">
+        <ol class="booking-route__list" aria-label="Этапы бронирования">
+          <li class="booking-route__step booking-route__step--done">
+            <span class="booking-route__point"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+            <span class="booking-route__label">Тур выбран</span>
+          </li>
+          <li class="booking-route__step booking-route__step--current" aria-current="step">
+            <span class="booking-route__point">2</span>
+            <span class="booking-route__label">Данные и оплата</span>
+          </li>
+          <li class="booking-route__step">
+            <span class="booking-route__point">3</span>
+            <span class="booking-route__label">Подтверждение</span>
+          </li>
+          <li class="booking-route__step">
+            <span class="booking-route__point"><svg class="icon" aria-hidden="true"><use href="#icon-ticket"></use></svg></span>
+            <span class="booking-route__label">Посадочный талон</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Форма и сводка ===== -->
+    <div class="container booking-layout">
+      <form class="booking-form" id="booking-form" action="confirm.html" method="get" novalidate>
+        <input type="hidden" name="tour" value="phuket">
+
+        <!-- 1. Даты и номер -->
+        <fieldset class="form-section glass-panel">
+          <legend class="form-section__legend"><span class="form-section__number">1</span>Даты и номер</legend>
+
+          <div class="form-grid form-grid--three">
+            <label class="field">
+              <span class="field__label">Дата вылета</span>
+              <select class="field__input" name="date">
+                <option value="2026-12-11">11 декабря, пятница</option>
+                <option value="2026-12-18">18 декабря, пятница</option>
+                <option value="2027-01-08">8 января, пятница</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Взрослые</span>
+              <select class="field__input" name="adults">
+                <option value="1">1 взрослый</option>
+                <option value="2" selected>2 взрослых</option>
+                <option value="3">3 взрослых</option>
+                <option value="4">4 взрослых</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Дети до 12 лет</span>
+              <select class="field__input" name="children">
+                <option value="0">Без детей</option>
+                <option value="1">1 ребёнок</option>
+                <option value="2">2 ребёнка</option>
+                <option value="3">3 ребёнка</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="option-group">
+            <span class="option-group__title" id="room-title">Тип номера</span>
+            <div class="form-grid form-grid--three" role="radiogroup" aria-labelledby="room-title" data-summary="rooms">
+              <label class="option-card">
+                <input class="option-card__input" type="radio" name="room" value="garden" data-extra="0" data-name="Deluxe, вид на сад" checked>
+                <span class="option-card__title">Deluxe, вид на сад</span>
+                <span class="option-card__text">32 м², балкон</span>
+                <span class="option-card__price">Включено</span>
+              </label>
+              <label class="option-card">
+                <input class="option-card__input" type="radio" name="room" value="sea" data-extra="18000" data-name="Deluxe, вид на море">
+                <span class="option-card__title">Deluxe, вид на море</span>
+                <span class="option-card__text">32 м², балкон</span>
+                <span class="option-card__price">+ 18 000 ₽</span>
+              </label>
+              <label class="option-card">
+                <input class="option-card__input" type="radio" name="room" value="family" data-extra="32000" data-name="Семейный">
+                <span class="option-card__title">Семейный</span>
+                <span class="option-card__text">48 м², две комнаты</span>
+                <span class="option-card__price">+ 32 000 ₽</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. Контакты -->
+        <fieldset class="form-section glass-panel">
+          <legend class="form-section__legend"><span class="form-section__number">2</span>Контактные данные</legend>
+          <p class="form-section__hint">На эти контакты придут ваучер и посадочный талон. Паспортные данные туристов менеджер запросит после бронирования.</p>
+
+          <div class="form-grid form-grid--two">
+            <label class="field">
+              <span class="field__label">Фамилия и имя</span>
+              <input class="field__input" type="text" name="name" placeholder="Смирнова Анна" autocomplete="name" required>
+              <span class="field__error">Укажите фамилию и имя</span>
+            </label>
+            <label class="field">
+              <span class="field__label">Дата рождения</span>
+              <input class="field__input" type="text" name="birthday" placeholder="дд.мм.гггг" inputmode="numeric" autocomplete="bday">
+              <span class="field__error">Формат: дд.мм.гггг</span>
+            </label>
+            <label class="field">
+              <span class="field__label">Телефон</span>
+              <input class="field__input" type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+              <span class="field__error">Проверьте номер телефона</span>
+            </label>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input class="field__input" type="email" name="email" placeholder="name@mail.ru" autocomplete="email" required>
+              <span class="field__error">Нужен email — на него придёт ваучер</span>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Пожелания к поездке</span>
+            <textarea class="field__input" name="wishes" rows="3" placeholder="Например: номер на высоком этаже, детская кроватка"></textarea>
+          </label>
+        </fieldset>
+
+        <!-- 3. Оплата -->
+        <fieldset class="form-section glass-panel">
+          <legend class="form-section__legend"><span class="form-section__number">3</span>Оплата</legend>
+
+          <div class="form-grid form-grid--two" role="radiogroup" aria-label="Сумма оплаты">
+            <label class="option-card">
+              <input class="option-card__input" type="radio" name="payment" value="prepay" checked>
+              <span class="option-card__title">Предоплата 20%</span>
+              <span class="option-card__text">Остаток — до 1 декабря</span>
+              <span class="option-card__sum" data-pay-sum="prepay">59 560 ₽</span>
+            </label>
+            <label class="option-card">
+              <input class="option-card__input" type="radio" name="payment" value="full">
+              <span class="option-card__title">Полная оплата</span>
+              <span class="option-card__text">Один платёж сейчас</span>
+              <span class="option-card__sum" data-pay-sum="full">297 800 ₽</span>
+            </label>
+          </div>
+
+          <div class="pay-methods" role="radiogroup" aria-labelledby="pay-method-title">
+            <span class="pay-methods__title" id="pay-method-title">Способ:</span>
+            <label class="pay-methods__item"><input class="visually-hidden" type="radio" name="method" value="card" checked><span class="chip">Картой онлайн</span></label>
+            <label class="pay-methods__item"><input class="visually-hidden" type="radio" name="method" value="sbp"><span class="chip">СБП</span></label>
+            <label class="pay-methods__item"><input class="visually-hidden" type="radio" name="method" value="installments"><span class="chip">Рассрочка</span></label>
+          </div>
+
+          <div class="consents">
+            <label class="checkbox">
+              <input class="checkbox__input" type="checkbox" name="contract" required>
+              <span>Согласен с <a class="text-link" href="#contacts">договором о туристическом продукте</a></span>
+            </label>
+            <label class="checkbox">
+              <input class="checkbox__input" type="checkbox" name="personal-data" required>
+              <span>Согласен на обработку персональных данных</span>
+            </label>
+            <p class="consents__error" role="alert" hidden>Чтобы продолжить, отметьте оба согласия.</p>
+          </div>
+
+          <div class="form-actions">
+            <a class="button button--ghost" href="tour.html?tour=phuket" data-summary="back"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>Назад к туру</a>
+            <button class="button button--sunset button--large form-actions__submit" type="submit">
+              <span class="form-actions__text-long">Забронировать и оплатить</span>
+              <span class="form-actions__text-short">Оплатить</span>
+              <span data-pay-button>59 560 ₽</span>
+            </button>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- сводка заказа -->
+      <aside class="order-summary" aria-labelledby="summary-title">
+        <div class="order-summary__photo">
+          <img class="order-summary__image" data-summary="photo" src="img/tours/phuket.jpg" width="900" height="623" alt="Лодки у скалы на пляже Таиланда">
+          <div class="order-summary__caption">
+            <h2 class="order-summary__title" id="summary-title" data-summary="title">Пхукет, Таиланд</h2>
+            <span class="order-summary__hotel" data-summary="hotel">Kata Beach Resort 4★</span>
+          </div>
+        </div>
+
+        <div class="order-summary__body">
+          <dl class="trip-facts">
+            <div class="trip-facts__item"><dt>Вылет</dt><dd><span data-summary="date">11 дек</span>, LED → <span data-summary="code">HKT</span></dd></div>
+            <div class="trip-facts__item"><dt>Возвращение</dt><dd><span data-summary="return">23 дек</span>, <span data-summary="code-back">HKT</span> → LED</dd></div>
+            <div class="trip-facts__item"><dt>Туристы</dt><dd data-summary="tourists">2 взрослых</dd></div>
+            <div class="trip-facts__item"><dt>Питание</dt><dd data-summary="meal">Завтраки</dd></div>
+          </dl>
+
+          <div class="ticket-perforation order-summary__perforation"></div>
+
+          <dl class="summary-lines">
+            <div class="summary-lines__row"><dt data-summary="tour-line">Тур, 2 × 148 900 ₽</dt><dd data-summary="tour-sum">297 800 ₽</dd></div>
+            <div class="summary-lines__row" data-summary="children-row" hidden><dt data-summary="children-line">Дети</dt><dd data-summary="children-sum">0 ₽</dd></div>
+            <div class="summary-lines__row"><dt data-summary="room-line">Номер: Deluxe, вид на сад</dt><dd data-summary="room-sum">включён</dd></div>
+            <div class="summary-lines__row"><dt>Топливный сбор</dt><dd>включён</dd></div>
+          </dl>
+
+          <p class="order-summary__total"><span>Итого</span><strong data-summary="total">297 800 ₽</strong></p>
+
+          <ul class="guarantees">
+            <li class="guarantees__item"><svg class="icon" aria-hidden="true"><use href="#icon-shield-empty"></use></svg>Бесплатная отмена до 1 декабря</li>
+            <li class="guarantees__item"><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>Защищённая оплата картой и СБП</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__column site-footer__about">
+          <a class="logo" href="index.html">
+            <img class="logo__image" src="img/icons/logo.svg" width="40" height="40" alt="">
+            <span class="logo__text">Взлётная полоса</span>
+          </a>
+          <p class="site-footer__text">Туры из Санкт-Петербурга по России и за рубеж с онлайн-бронированием и электронным ваучером.</p>
+        </div>
+        <nav class="site-footer__column" aria-label="Туристам">
+          <h2 class="site-footer__title">Туристам</h2>
+          <a class="site-footer__link" href="catalog.html">Каталог туров</a>
+          <a class="site-footer__link" href="index.html#how">Как забронировать</a>
+          <a class="site-footer__link" href="booking.html">Оплата и возврат</a>
+          <a class="site-footer__link" href="tour.html">Визы и документы</a>
+        </nav>
+        <nav class="site-footer__column" aria-label="Компания">
+          <h2 class="site-footer__title">Компания</h2>
+          <a class="site-footer__link" href="index.html#top">О нас</a>
+          <a class="site-footer__link" href="index.html#reviews">Отзывы</a>
+          <a class="site-footer__link" href="#contacts">Политика конфиденциальности</a>
+        </nav>
+        <div class="site-footer__column">
+          <h2 class="site-footer__title">Контакты</h2>
+          <a class="site-footer__phone" href="tel:88000000000">8 800 000-00-00</a>
+          <a class="site-footer__link" href="mailto:hello@example.com">hello@example.com</a>
+          <span class="site-footer__link">Санкт-Петербург, [адрес офиса]</span>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 «Взлётная полоса». Учебный проект.</span>
+        <span>Фото: Unsplash</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/tours-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

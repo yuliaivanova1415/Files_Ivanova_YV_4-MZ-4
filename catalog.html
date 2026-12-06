@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог туров из Санкт-Петербурга — Взлётная полоса</title>
+  <meta name="description" content="Каталог туров из Санкт-Петербурга по России и за рубеж: фильтры по направлению, бюджету, ночам, питанию и категории отеля.">
+  <link rel="icon" href="img/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalog.css">
+</head>
+<body>
+  <svg class="visually-hidden" aria-hidden="true">
+  <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="icon-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="m22 3-9.5 18-2.5-8-8-2.5z"/><path d="m22 3-12 10"/></symbol>
+  <symbol id="icon-plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Взлётная полоса — на главную">
+        <img class="logo__image" src="img/icons/logo.svg" width="40" height="40" alt="">
+        <span class="logo__text">Взлётная полоса</span>
+      </a>
+      <nav class="main-nav" aria-label="Основное меню">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link main-nav__link--active" href="catalog.html" aria-current="page">Туры</a></li>
+          <li><a class="main-nav__link" href="index.html#tours">Направления</a></li>
+          <li><a class="main-nav__link" href="index.html#how">Как забронировать</a></li>
+          <li><a class="main-nav__link" href="index.html#reviews">Отзывы</a></li>
+          <li><a class="main-nav__link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <a class="header-phone" href="tel:88000000000"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>8 800 000-00-00</a>
+        <button class="burger-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="#icon-burger"></use></svg></button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="glow glow--teal mobile-menu__glow mobile-menu__glow--left"></div>
+      <div class="glow glow--peach mobile-menu__glow mobile-menu__glow--right"></div>
+      <div class="mobile-menu__header">
+        <a class="logo" href="index.html">
+          <img class="logo__image" src="img/icons/logo.svg" width="36" height="36" alt="">
+          <span class="logo__text">Взлётная полоса</span>
+        </a>
+        <button class="mobile-menu__close" type="button" aria-label="Закрыть меню"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Мобильное меню">
+        <ul>
+          <li><a class="mobile-menu__link mobile-menu__link--active" href="catalog.html">Туры <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="index.html#tours">Направления <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="index.html#how">Как забронировать <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="index.html#reviews">Отзывы <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="#contacts">Контакты <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__footer">
+        <a class="mobile-menu__phone" href="tel:88000000000">
+          <span class="mobile-menu__phone-hint">Ежедневно, 9:00–21:00</span>
+          <span class="mobile-menu__phone-number">8 800 000-00-00</span>
+        </a>
+        <div class="mobile-menu__messengers">
+          <a class="messenger-link" href="https://t.me/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg>Telegram</a>
+          <a class="messenger-link" href="https://wa.me/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>WhatsApp</a>
+        </div>
+        <a class="button button--sunset button--large" href="catalog.html">Подобрать тур</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page catalog-page">
+    <div class="glow glow--teal catalog-page__glow catalog-page__glow--first"></div>
+    <div class="glow glow--peach catalog-page__glow catalog-page__glow--second"></div>
+    <div class="glow glow--sky catalog-page__glow catalog-page__glow--third"></div>
+
+    <!-- ===== Шапка страницы: крошки, заголовок, поиск ===== -->
+    <section class="container catalog-intro" aria-labelledby="catalog-title">
+      <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Туры</li>
+        </ol>
+      </nav>
+
+      <div class="catalog-intro__heading">
+        <h1 class="page-title" id="catalog-title">Туры из Санкт-Петербурга</h1>
+        <p class="catalog-intro__text">Цена за человека при двухместном размещении: перелёт, отель, трансфер и страховка включены.</p>
+      </div>
+
+      <form class="catalog-search glass-panel" action="catalog.html" method="get" aria-label="Поиск тура">
+        <label class="catalog-search__field">
+          <span class="catalog-search__label">Откуда</span>
+          <input class="catalog-search__input" type="text" name="from" value="Санкт-Петербург" autocomplete="off">
+        </label>
+        <label class="catalog-search__field">
+          <span class="catalog-search__label">Куда</span>
+          <input class="catalog-search__input" type="text" name="to" placeholder="Любое направление" autocomplete="off">
+        </label>
+        <label class="catalog-search__field">
+          <span class="catalog-search__label">Даты вылета</span>
+          <input class="catalog-search__input" type="text" name="dates" placeholder="12–22 декабря" autocomplete="off">
+        </label>
+        <label class="catalog-search__field">
+          <span class="catalog-search__label">Туристы</span>
+          <input class="catalog-search__input" type="text" name="tourists" placeholder="2 взрослых" autocomplete="off">
+        </label>
+        <div class="catalog-search__submit">
+          <button class="button button--sunset catalog-search__button" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>Найти</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Фильтры + результаты ===== -->
+    <section class="container catalog" aria-label="Результаты поиска">
+
+      <!-- панель фильтров -->
+      <aside class="catalog-filters glass-panel" id="catalog-filters" aria-labelledby="filters-title">
+        <div class="catalog-filters__header">
+          <h2 class="card-title" id="filters-title">Фильтры</h2>
+          <button class="catalog-filters__reset" type="button" data-filter-reset>Сбросить</button>
+        </div>
+
+        <fieldset class="filter-group">
+          <legend class="filter-group__title">Направление</legend>
+          <div class="filter-group__chips">
+            <button class="chip" type="button" data-region="all" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-region="russia" aria-pressed="false">По России</button>
+            <button class="chip" type="button" data-region="abroad" aria-pressed="false">За рубеж</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend class="filter-group__title">Бюджет на человека</legend>
+          <div class="budget-range">
+            <div class="budget-range__track"></div>
+            <div class="budget-range__fill"></div>
+            <input class="budget-range__input" type="range" min="0" max="200000" step="1000" value="50000" aria-label="Бюджет от" data-budget-range="min">
+            <input class="budget-range__input" type="range" min="0" max="200000" step="1000" value="170000" aria-label="Бюджет до" data-budget-range="max">
+          </div>
+          <div class="budget-inputs">
+            <label class="field">
+              <span class="field__label">от, ₽</span>
+              <input class="field__input budget-inputs__input" type="text" inputmode="numeric" name="price-min" value="50 000" data-budget="min">
+            </label>
+            <label class="field">
+              <span class="field__label">до, ₽</span>
+              <input class="field__input budget-inputs__input" type="text" inputmode="numeric" name="price-max" value="170 000" data-budget="max">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend class="filter-group__title">Ночей</legend>
+          <div class="filter-group__chips">
+            <button class="chip" type="button" data-nights="3-5" aria-pressed="false">3–5</button>
+            <button class="chip" type="button" data-nights="6-8" aria-pressed="false">6–8</button>
+            <button class="chip" type="button" data-nights="9-12" aria-pressed="false">9–12</button>
+            <button class="chip" type="button" data-nights="13-99" aria-pressed="false">13+</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend class="filter-group__title">Питание</legend>
+          <div class="filter-group__list">
+            <label class="checkbox"><input class="checkbox__input" type="checkbox" name="meal" value="breakfast">Завтраки</label>
+            <label class="checkbox"><input class="checkbox__input" type="checkbox" name="meal" value="half-board">Полупансион</label>
+            <label class="checkbox"><input class="checkbox__input" type="checkbox" name="meal" value="full-board">Полный пансион</label>
+            <label class="checkbox"><input class="checkbox__input" type="checkbox" name="meal" value="all-inclusive">Всё включено</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend class="filter-group__title">Категория отеля</legend>
+          <div class="filter-group__chips">
+            <button class="chip" type="button" data-stars="3" aria-pressed="false">3★</button>
+            <button class="chip" type="button" data-stars="4" aria-pressed="false">4★</button>
+            <button class="chip" type="button" data-stars="5" aria-pressed="false">5★</button>
+          </div>
+        </fieldset>
+
+        <button class="button button--dark button--full catalog-filters__apply" type="button"><span>Показать <span data-count-text>9 туров</span></span></button>
+      </aside>
+
+      <!-- список туров -->
+      <div class="catalog-results">
+        <!-- на планшете и телефоне: кнопка фильтров и быстрые направления -->
+        <div class="quick-filters">
+          <button class="button button--dark quick-filters__toggle" type="button" aria-expanded="false" aria-controls="catalog-filters"><svg class="icon" aria-hidden="true"><use href="#icon-filter"></use></svg><span>Фильтры<span class="quick-filters__counter" data-active-filters></span></span></button>
+          <button class="chip" type="button" data-region="all" aria-pressed="true">Все</button>
+          <button class="chip" type="button" data-region="russia" aria-pressed="false">По России</button>
+          <button class="chip" type="button" data-region="abroad" aria-pressed="false">За рубеж</button>
+        </div>
+
+        <div class="catalog-toolbar">
+          <p class="catalog-toolbar__count" aria-live="polite"><strong data-count-text>9 туров</strong> <span class="text-muted">на декабрь — январь</span></p>
+
+          <div class="sort-tabs" role="group" aria-label="Сортировка">
+            <button class="sort-tabs__button" type="button" data-sort="popular" aria-pressed="true">Популярные</button>
+            <button class="sort-tabs__button" type="button" data-sort="cheap" aria-pressed="false">Сначала дешевле</button>
+            <button class="sort-tabs__button" type="button" data-sort="expensive" aria-pressed="false">Сначала дороже</button>
+            <button class="sort-tabs__button" type="button" data-sort="rating" aria-pressed="false">По рейтингу</button>
+          </div>
+
+          <label class="field sort-select">
+            <span class="field__label">Сортировка</span>
+            <select class="field__input sort-select__input" name="sort">
+              <option value="popular">Популярные</option>
+              <option value="cheap">Сначала дешевле</option>
+              <option value="expensive">Сначала дороже</option>
+              <option value="rating">По рейтингу</option>
+            </select>
+          </label>
+        </div>
+
+        <ul class="tour-grid">
+          <li class="tour-grid__item" data-region="abroad" data-popularity="1" data-price="148900" data-rating="4.8" data-nights="12" data-meal="breakfast" data-stars="4">
+            <a class="tour-card" href="tour.html?tour=phuket">
+              <div class="tour-card__photo">
+                <img class="tour-card__image" src="img/tours/phuket.jpg" width="900" height="623" alt="Лодки у скалы на пляже Таиланда" loading="lazy">
+                <span class="tour-card__tag">Пляж</span>
+                <span class="tour-card__rating"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><span class="visually-hidden">Рейтинг</span>4,8</span>
+              </div>
+              <div class="tour-card__body">
+                <h3 class="card-title">Пхукет, Таиланд</h3>
+                <span class="tour-card__hotel">Kata Beach Resort 4★</span>
+                <div class="tour-card__badges">
+                  <span class="tour-badge">12 ночей</span>
+                  <span class="tour-badge">Завтраки</span>
+                </div>
+              </div>
+              <div class="ticket-perforation"></div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price-block">
+                  <span class="tour-card__route">LED <svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg> HKT</span>
+                  <span class="tour-card__price">от <strong>148 900 ₽</strong></span>
+                </div>
+                <span class="arrow-badge"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </a>
+          </li>
+          <li class="tour-grid__item" data-region="abroad" data-popularity="2" data-price="167400" data-rating="4.9" data-nights="10" data-meal="breakfast" data-stars="4">
+            <a class="tour-card" href="tour.html?tour=phi-phi">
+              <div class="tour-card__photo">
+                <img class="tour-card__image" src="img/tours/phi-phi.jpg" width="1100" height="733" alt="Бухта на островах Пхи-Пхи" loading="lazy">
+                <span class="tour-card__tag">Острова</span>
+                <span class="tour-card__rating"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><span class="visually-hidden">Рейтинг</span>4,9</span>
+              </div>
+              <div class="tour-card__body">
+                <h3 class="card-title">Острова Пхи-Пхи</h3>
+                <span class="tour-card__hotel">Phi Phi Island Village 4★</span>
+                <div class="tour-card__badges">
+                  <span class="tour-badge">10 ночей</span>
+                  <span class="tour-badge">Завтраки</span>
+                </div>
+              </div>
+              <div class="ticket-perforation"></div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price-block">
+                  <span class="tour-card__route">LED <svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg> HKT</span>
+                  <span class="tour-card__price">от <strong>167 400 ₽</strong></span>
+                </div>
+                <span class="arrow-badge"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </a>
+          </li>
+          <li class="tour-grid__item" data-region="russia" data-popularity="3" data-price="56300" data-rating="4.7" data-nights="7" data-meal="full-board" data-stars="3">
+            <a class="tour-card" href="tour.html?tour=altai">
+              <div class="tour-card__photo">
+                <img class="tour-card__image" src="img/tours/altai.jpg" width="900" height="562" alt="Луга и снежный хребет Алтая" loading="lazy">
+                <span class="tour-card__tag">Горы</span>
+                <span class="tour-card__rating"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><span class="visually-hidden">Рейтинг</span>4,7</span>
+              </div>
+              <div class="tour-card__body">
+                <h3 class="card-title">Горный Алтай</h3>
+                <span class="tour-card__hotel">Эко-отель на берегу Катуни</span>
+                <div class="tour-card__badges">
+                  <span class="tour-badge">7 ночей</span>
+                  <span class="tour-badge">Полный пансион</span>
+                </div>
+              </div>
+              <div class="ticket-perforation"></div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price-block">
+                  <span class="tour-card__route">LED <svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg> RGK</span>
+                  <span class="tour-card__price">от <strong>56 300 ₽</strong></span>
+                </div>
+                <span class="arrow-badge"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </a>
+          </li>
+          <li class="tour-grid__item" data-region="abroad" data-popularity="4" data-price="74500" data-rating="4.6" data-nights="7" data-meal="all-inclusive" data-stars="5">
+            <a class="tour-card" href="tour.html?tour=antalya">
+              <div class="tour-card__photo">
+                <img class="tour-card__image" src="img/tours/antalya.jpg" width="900" height="600" alt="Пляж Коньяалты в Анталье" loading="lazy">
+                <span class="tour-card__tag">С детьми</span>
+                <span class="tour-card__rating"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><span class="visually-hidden">Рейтинг</span>4,6</span>
+              </div>
+              <div class="tour-card__body">
+                <h3 class="card-title">Анталья, Турция</h3>
+                <span class="tour-card__hotel">Lara Family Club 5★</span>
+                <div class="tour-card__badges">
+                  <span class="tour-badge">7 ночей</span>
+                  <span class="tour-badge">Всё включено</span>
+                </div>
+              </div>
+              <div class="ticket-perforation"></div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price-block">
+                  <span class="tour-card__route">LED <svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg> AYT</span>
+                  <span class="tour-card__price">от <strong>74 500 ₽</strong></span>
+                </div>
+                <span class="arrow-badge"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </a>
+          </li>
+          <li class="tour-grid__item" data-region="russia" data-popularity="5" data-price="61800" data-rating="4.9" data-nights="6" data-meal="breakfast" data-stars="3">
+            <a class="tour-card" href="tour.html?tour=baikal">
+              <div class="tour-card__photo">
+                <img class="tour-card__image" src="img/tours/baikal.jpg" width="900" height="601" alt="Прозрачный лёд Байкала" loading="lazy">
+                <span class="tour-card__tag">Зимний Байкал</span>
+                <span class="tour-card__rating"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><span class="visually-hidden">Рейтинг</span>4,9</span>
+              </div>
+              <div class="tour-card__body">
+                <h3 class="card-title">Байкал, Листвянка</h3>
+                <span class="tour-card__hotel">Гостиница с видом на озеро</span>
+                <div class="tour-card__badges">
+                  <span class="tour-badge">6 ночей</span>
+                  <span class="tour-badge">Завтраки</span>
+                </div>
+              </div>
+              <div class="ticket-perforation"></div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price-block">
+                  <span class="tour-card__route">LED <svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg> IKT</span>
+                  <span class="tour-card__price">от <strong>61 800 ₽</strong></span>
+                </div>
+                <span class="arrow-badge"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </a>
+          </li>
+          <li class="tour-grid__item" data-region="abroad" data-popularity="6" data-price="98200" data-rating="4.7" data-nights="7" data-meal="breakfast" data-stars="4">
+            <a class="tour-card" href="tour.html?tour=dubai-marina">
+              <div class="tour-card__photo">
+                <img class="tour-card__image" src="img/tours/dubai-marina.jpg" width="900" height="600" alt="Яхты и небоскрёбы Дубай Марины" loading="lazy">
+                <span class="tour-card__tag">Город и пляж</span>
+                <span class="tour-card__rating"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><span class="visually-hidden">Рейтинг</span>4,7</span>
+              </div>
+              <div class="tour-card__body">
+                <h3 class="card-title">Дубай Марина, ОАЭ</h3>
+                <span class="tour-card__hotel">Marina View 4★</span>
+                <div class="tour-card__badges">
+                  <span class="tour-badge">7 ночей</span>
+                  <span class="tour-badge">Завтраки</span>
+                </div>
+              </div>
+              <div class="ticket-perforation"></div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price-block">
+                  <span class="tour-card__route">LED <svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg> DXB</span>
+                  <span class="tour-card__price">от <strong>98 200 ₽</strong></span>
+                </div>
+                <span class="arrow-badge"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </a>
+          </li>
+          <li class="tour-grid__item" data-region="russia" data-popularity="7" data-price="72900" data-rating="4.8" data-nights="8" data-meal="full-board" data-stars="3">
+            <a class="tour-card" href="tour.html?tour=chuya">
+              <div class="tour-card__photo">
+                <img class="tour-card__image" src="img/hero/altai.jpg" width="1800" height="1013" alt="Снежные вершины Алтая над лесом" loading="lazy">
+                <span class="tour-card__tag">Активный отдых</span>
+                <span class="tour-card__rating"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><span class="visually-hidden">Рейтинг</span>4,8</span>
+              </div>
+              <div class="tour-card__body">
+                <h3 class="card-title">Алтай: Чуйский тракт</h3>
+                <span class="tour-card__hotel">Джип-тур с ночёвками на турбазах</span>
+                <div class="tour-card__badges">
+                  <span class="tour-badge">8 ночей</span>
+                  <span class="tour-badge">Полный пансион</span>
+                </div>
+              </div>
+              <div class="ticket-perforation"></div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price-block">
+                  <span class="tour-card__route">LED <svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg> RGK</span>
+                  <span class="tour-card__price">от <strong>72 900 ₽</strong></span>
+                </div>
+                <span class="arrow-badge"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </a>
+          </li>
+          <li class="tour-grid__item" data-region="abroad" data-popularity="8" data-price="121500" data-rating="4.8" data-nights="6" data-meal="breakfast" data-stars="5">
+            <a class="tour-card" href="tour.html?tour=dubai-city">
+              <div class="tour-card__photo">
+                <img class="tour-card__image" src="img/hero/dubai.jpg" width="1800" height="1200" alt="Небоскрёбы Дубая на закате" loading="lazy">
+                <span class="tour-card__tag">Экскурсии</span>
+                <span class="tour-card__rating"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><span class="visually-hidden">Рейтинг</span>4,8</span>
+              </div>
+              <div class="tour-card__body">
+                <h3 class="card-title">Дубай: город и пустыня</h3>
+                <span class="tour-card__hotel">Downtown Hotel 5★</span>
+                <div class="tour-card__badges">
+                  <span class="tour-badge">6 ночей</span>
+                  <span class="tour-badge">Завтраки</span>
+                </div>
+              </div>
+              <div class="ticket-perforation"></div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price-block">
+                  <span class="tour-card__route">LED <svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg> DXB</span>
+                  <span class="tour-card__price">от <strong>121 500 ₽</strong></span>
+                </div>
+                <span class="arrow-badge"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </a>
+          </li>
+          <li class="tour-grid__item" data-region="abroad" data-popularity="9" data-price="132600" data-rating="4.6" data-nights="10" data-meal="half-board" data-stars="4">
+            <a class="tour-card" href="tour.html?tour=bentota">
+              <div class="tour-card__photo">
+                <img class="tour-card__image" src="img/tours/bentota.jpg" width="900" height="601" alt="Пальма над пляжем Бентоты" loading="lazy">
+                <span class="tour-card__tag">Экзотика</span>
+                <span class="tour-card__rating"><svg class="icon icon--filled" aria-hidden="true"><use href="#icon-star"></use></svg><span class="visually-hidden">Рейтинг</span>4,6</span>
+              </div>
+              <div class="tour-card__body">
+                <h3 class="card-title">Бентота, Шри-Ланка</h3>
+                <span class="tour-card__hotel">Bentota Palms 4★</span>
+                <div class="tour-card__badges">
+                  <span class="tour-badge">10 ночей</span>
+                  <span class="tour-badge">Полупансион</span>
+                </div>
+              </div>
+              <div class="ticket-perforation"></div>
+              <div class="tour-card__footer">
+                <div class="tour-card__price-block">
+                  <span class="tour-card__route">LED <svg class="icon icon--filled icon--plane" aria-hidden="true"><use href="#icon-plane"></use></svg> CMB</span>
+                  <span class="tour-card__price">от <strong>132 600 ₽</strong></span>
+                </div>
+                <span class="arrow-badge"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+
+        <div class="catalog-empty" hidden>
+          <p class="card-title">Таких туров пока нет</p>
+          <p class="text-muted">Попробуйте расширить бюджет или убрать часть фильтров.</p>
+          <button class="button button--outline" type="button" data-filter-reset>Сбросить фильтры</button>
+        </div>
+
+        <nav class="pagination" aria-label="Страницы каталога">
+          <a class="pagination__link pagination__link--arrow" href="#catalog-title" aria-label="Предыдущая страница"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></a>
+          <a class="pagination__link pagination__link--current" href="#catalog-title" aria-current="page">1</a>
+          <a class="pagination__link" href="#catalog-title">2</a>
+          <a class="pagination__link" href="#catalog-title">3</a>
+          <a class="pagination__link pagination__link--arrow" href="#catalog-title" aria-label="Следующая страница"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__column site-footer__about">
+          <a class="logo" href="index.html">
+            <img class="logo__image" src="img/icons/logo.svg" width="40" height="40" alt="">
+            <span class="logo__text">Взлётная полоса</span>
+          </a>
+          <p class="site-footer__text">Туры из Санкт-Петербурга по России и за рубеж с онлайн-бронированием и электронным ваучером.</p>
+        </div>
+        <nav class="site-footer__column" aria-label="Туристам">
+          <h2 class="site-footer__title">Туристам</h2>
+          <a class="site-footer__link" href="catalog.html">Каталог туров</a>
+          <a class="site-footer__link" href="index.html#how">Как забронировать</a>
+          <a class="site-footer__link" href="booking.html">Оплата и возврат</a>
+          <a class="site-footer__link" href="tour.html">Визы и документы</a>
+        </nav>
+        <nav class="site-footer__column" aria-label="Компания">
+          <h2 class="site-footer__title">Компания</h2>
+          <a class="site-footer__link" href="index.html#top">О нас</a>
+          <a class="site-footer__link" href="index.html#reviews">Отзывы</a>
+          <a class="site-footer__link" href="#contacts">Политика конфиденциальности</a>
+        </nav>
+        <div class="site-footer__column">
+          <h2 class="site-footer__title">Контакты</h2>
+          <a class="site-footer__phone" href="tel:88000000000">8 800 000-00-00</a>
+          <a class="site-footer__link" href="mailto:hello@example.com">hello@example.com</a>
+          <span class="site-footer__link">Санкт-Петербург, [адрес офиса]</span>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 «Взлётная полоса». Учебный проект.</span>
+        <span>Фото: Unsplash</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,1465 @@
+/* =========================================================
+   Главная страница (index.html)
+   Вся раскладка страницы сделана на Flexbox (требование ТЗ).
+   ========================================================= */
+
+/* ---------- Пятна свечения на фоне страницы ---------- */
+.home-page__glow--first {
+  top: 520px;
+  left: -260px;
+  width: 720px;
+  height: 720px;
+}
+
+.home-page__glow--second {
+  top: 1250px;
+  right: -220px;
+  width: 640px;
+  height: 640px;
+}
+
+.home-page__glow--third {
+  top: 2350px;
+  left: 30%;
+  width: 760px;
+  height: 760px;
+}
+
+.home-page__glow--fourth {
+  top: 3150px;
+  right: -180px;
+  width: 600px;
+  height: 600px;
+}
+
+/* ===== 1. Первый экран (hero) ===== */
+.hero {
+  position: relative;
+  padding: 16px;
+}
+
+/* рамка с фото: колонка, содержимое прижато к низу */
+.hero__frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 56px;
+  min-height: 820px;
+  padding: 140px 0 40px;
+  border-radius: var(--radius-huge);
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--color-ink);
+}
+
+.hero__slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1s ease, transform 6s ease;
+}
+
+.hero__slide--active {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 24, 28, 0.55) 0%, rgba(6, 24, 28, 0) 26%, rgba(6, 24, 28, 0) 46%, rgba(6, 24, 28, 0.78) 100%);
+}
+
+.hero__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 760px;
+}
+
+.hero__title {
+  font-size: 88px;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.hero__lead {
+  max-width: 520px;
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* мини-«талон» текущего слайда */
+.hero-pass {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+}
+
+.hero-pass__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 230px;
+  padding: 18px 22px;
+}
+
+.hero-pass__label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hero-pass__city {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero-pass__route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.hero-pass__line {
+  width: 46px;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.6);
+}
+
+.hero-pass__controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.35);
+}
+
+.hero-pass__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.14);
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.hero-pass__button:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.hero-pass__button:active {
+  transform: scale(0.94);
+}
+
+/* вертикальные точки-переключатели справа */
+.hero__dots {
+  position: absolute;
+  top: 120px;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero__dot {
+  width: 6px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.45);
+  transition: height 0.4s, background-color 0.4s;
+}
+
+.hero__dot:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.hero__dot--active {
+  height: 40px;
+  background-color: var(--color-white);
+}
+
+/* стеклянная форма поиска */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px);
+}
+
+.search-form__fields {
+  display: flex;
+  flex: 999 1 720px;
+  flex-wrap: wrap;
+}
+
+.search-form__field {
+  display: flex;
+  flex: 1 1 170px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 26px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: text;
+  transition: background-color 0.2s;
+}
+
+.search-form__field:focus-within {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.search-form__label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.search-form__input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--color-white);
+  background: transparent;
+}
+
+.search-form__input::placeholder {
+  color: var(--color-white);
+  opacity: 1;
+}
+
+.search-form__input:focus {
+  outline: none;
+}
+
+.search-form__submit {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  padding: 12px;
+}
+
+.search-form__button {
+  width: 100%;
+  padding: 22px 24px;
+  border-radius: 16px;
+  font-size: 18px;
+}
+
+/* ===== 2. Преимущества ===== */
+.benefits {
+  margin-top: 56px;
+}
+
+.benefits__list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.benefits__item {
+  display: flex;
+  flex: 1 1 300px;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 8px 32px;
+  border-left: 1.5px dashed var(--color-line-dark);
+}
+
+.benefits__item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.benefits__item:last-child {
+  padding-right: 0;
+}
+
+.benefits__icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  color: var(--color-lagoon);
+}
+
+.benefits__text {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.benefits__text strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ===== 3. Направления («бенто» из карточек) ===== */
+.destinations {
+  padding-top: 130px;
+}
+
+.destinations__title {
+  max-width: 620px;
+}
+
+.destinations__layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.destinations__row {
+  display: flex;
+  gap: 20px;
+}
+
+/* большая карточка — половина ряда, две «строки» по 340px */
+.destinations__row > .destination-card--large {
+  flex: 1 1 0;
+  height: 700px;
+}
+
+/* правая половина: четыре карточки сеткой 2×2 через flex-wrap */
+.destinations__group {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.destinations__group .destination-card {
+  flex: 1 1 calc(50% - 10px);
+  height: 340px;
+}
+
+/* второй ряд: карточка шириной в 1/4 и плитка каталога */
+.destinations__row > .destination-card:not(.destination-card--large) {
+  flex: 0 0 calc((100% - 60px) / 4);
+  height: 340px;
+}
+
+/* --- карточка направления --- */
+.destination-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--color-ink);
+}
+
+.destination-card:hover {
+  color: var(--color-white);
+}
+
+.destination-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 24, 28, 0.18) 0%, rgba(6, 24, 28, 0) 30%, rgba(6, 24, 28, 0) 45%, rgba(6, 24, 28, 0.7) 100%);
+}
+
+.destination-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.destination-card:hover .destination-card__image {
+  transform: scale(1.06);
+}
+
+.destination-card__top {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.destination-card__tag,
+.destination-card__nights {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+}
+
+.destination-card__tag {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.destination-card__nights {
+  padding-inline: 12px;
+  background-color: rgba(11, 34, 39, 0.42);
+}
+
+.destination-card__info {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  right: 22px;
+  bottom: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.destination-card__title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.destination-card--large .destination-card__title {
+  font-size: 52px;
+}
+
+.destination-card__meta {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* «корешок билета» внизу карточки */
+.destination-card__ticket {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 88px;
+  padding: 0 14px 0 20px;
+  border-radius: 20px;
+  color: var(--color-ink);
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  transition: transform 0.3s;
+}
+
+.destination-card:hover .destination-card__ticket {
+  transform: translateY(-4px);
+}
+
+.destination-card__price-block {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  align-self: stretch;
+  margin-block: 14px;
+  border-right: 1.5px dashed var(--color-line);
+}
+
+.destination-card__route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-lagoon);
+}
+
+.destination-card__dash {
+  flex: 0 1 44px;
+  border-top: 1.5px dashed #9fc4c2;
+}
+
+.destination-card__route .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.destination-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+.destination-card__price strong {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.destination-card__arrow {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+.destination-card:hover .destination-card__arrow {
+  transform: translateX(3px);
+}
+
+/* --- тёмная плитка «Все направления» --- */
+.catalog-promo {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 340px;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--color-ink);
+}
+
+.catalog-promo__glow {
+  filter: blur(70px);
+}
+
+.catalog-promo__glow--left {
+  left: -120px;
+  bottom: -220px;
+  width: 420px;
+  height: 420px;
+}
+
+.catalog-promo__glow--right {
+  top: -220px;
+  right: 120px;
+  width: 380px;
+  height: 380px;
+}
+
+.catalog-promo__text {
+  position: relative;
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 36px 40px;
+}
+
+.catalog-promo__title {
+  margin-bottom: 10px;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.catalog-promo__description {
+  max-width: 440px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--color-on-dark-muted);
+}
+
+.catalog-promo__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catalog-promo__chip {
+  display: block;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s;
+}
+
+.catalog-promo__chip:hover {
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.catalog-promo__side {
+  position: relative;
+  display: flex;
+  flex: 0 1 380px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 28px 40px 28px 0;
+}
+
+/* коллаж из трёх «полароидов» */
+.catalog-promo__collage {
+  position: relative;
+  width: 300px;
+  height: 170px;
+}
+
+.catalog-promo__photo {
+  position: absolute;
+  top: 26px;
+  width: 150px;
+  height: 120px;
+  border: 3px solid var(--color-ink);
+  border-radius: 20px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.catalog-promo__photo--left {
+  left: 0;
+  transform: rotate(-7deg);
+}
+
+.catalog-promo__photo--right {
+  right: 0;
+  transform: rotate(7deg);
+}
+
+.catalog-promo__photo--center {
+  top: 0;
+  left: 70px;
+  width: 160px;
+  height: 150px;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* микро-анимация: при наведении «полароиды» разъезжаются веером */
+.catalog-promo:hover .catalog-promo__photo--left {
+  transform: rotate(-11deg) translateX(-8px);
+}
+
+.catalog-promo:hover .catalog-promo__photo--right {
+  transform: rotate(11deg) translateX(8px);
+}
+
+.catalog-promo:hover .catalog-promo__photo--center {
+  transform: translateY(-6px);
+}
+
+/* ===== 4. Как забронировать ===== */
+.how-to {
+  padding-top: 140px;
+}
+
+.how-to .section-heading {
+  margin-bottom: 48px;
+}
+
+.how-to__title {
+  max-width: 720px;
+}
+
+.how-to .section-heading__text {
+  max-width: 400px;
+}
+
+.how-to__body {
+  position: relative;
+}
+
+/* пунктирная траектория самолёта над карточками */
+.how-to__flight-path {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-lagoon);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 8;
+  opacity: 0.5;
+}
+
+.steps {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.step-card {
+  position: relative;
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 22px;
+  padding: 14px 14px 28px;
+  border: 1px solid var(--color-white);
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+.step-card__preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 188px;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: #eef4f3;
+}
+
+.step-card__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.step-card__number {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-lagoon);
+}
+
+.step-card__description {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* тёмная (финальная) карточка */
+.step-card--dark {
+  border-color: var(--color-ink);
+  color: var(--color-white);
+  background-color: var(--color-ink);
+}
+
+.step-card--dark .step-card__preview {
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.step-card--dark .step-card__number {
+  color: #ffb27a;
+}
+
+.step-card--dark .step-card__description {
+  color: var(--color-on-dark-muted);
+}
+
+.step-card__glow {
+  right: -140px;
+  bottom: -160px;
+  width: 320px;
+  height: 320px;
+  filter: blur(60px);
+}
+
+/* --- мини-макеты интерфейса внутри карточек шагов --- */
+.mock-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  background-color: var(--color-white);
+  box-shadow: 0 6px 16px rgba(11, 34, 39, 0.08);
+}
+
+.mock-search .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-lagoon);
+}
+
+/* мигающий курсор */
+.mock-search__cursor {
+  display: inline-block;
+  width: 1.5px;
+  height: 15px;
+  margin-left: 1px;
+  vertical-align: middle;
+  background-color: var(--color-ink);
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.mock-suggest {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 12px;
+  font-size: 13px;
+  background-color: var(--color-white);
+}
+
+.mock-suggest__item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--color-text-muted);
+}
+
+.mock-suggest__item b {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.mock-suggest__item--active {
+  color: var(--color-ink);
+  background-color: #e3f1ef;
+}
+
+.mock-suggest__code {
+  color: var(--color-lagoon);
+}
+
+.mock-hotel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 14px;
+  background-color: var(--color-white);
+  box-shadow: 0 6px 16px rgba(11, 34, 39, 0.08);
+}
+
+.mock-hotel--faded {
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.mock-hotel__image {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.mock-hotel__info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.mock-hotel__info b,
+.mock-hotel__info span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mock-hotel__info b {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.mock-hotel__price {
+  padding-right: 6px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mock-input {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  background-color: var(--color-white);
+}
+
+.mock-input--focused {
+  box-shadow: 0 6px 16px rgba(11, 34, 39, 0.08);
+}
+
+.mock-input__label {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.mock-tags {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mock-tags__item {
+  padding: 7px 10px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background-color: var(--color-white);
+}
+
+.mock-tags__item--dark {
+  color: var(--color-white);
+  background-color: var(--color-ink);
+}
+
+/* мини посадочный талон в последнем шаге */
+.mini-pass {
+  display: flex;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  color: var(--color-ink);
+  background-image: var(--gradient-sunset);
+}
+
+.mini-pass__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.mini-pass__label {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.mini-pass__route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.mini-pass__line {
+  flex: 1;
+  border-top: 1.5px dashed rgba(11, 34, 39, 0.45);
+}
+
+.mini-pass__number {
+  font-size: 12px;
+}
+
+/* штрих-код нарисован полосками градиента — без лишней разметки */
+.mini-pass__barcode {
+  width: 44px;
+  margin: 14px 12px;
+  background-image: repeating-linear-gradient(90deg,
+    var(--color-ink) 0 3px, transparent 3px 5px,
+    var(--color-ink) 5px 6px, transparent 6px 8px,
+    var(--color-ink) 8px 10px, transparent 10px 12px);
+}
+
+.mini-pass__main + .mini-pass__barcode {
+  position: relative;
+}
+
+.mini-pass__barcode::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  bottom: -14px;
+  left: -12px;
+  border-left: 1.5px dashed rgba(11, 34, 39, 0.35);
+}
+
+/* ===== 5. Отзывы ===== */
+.reviews {
+  padding-top: 140px;
+}
+
+.reviews__title {
+  margin-bottom: 40px;
+}
+
+.reviews__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.review-card {
+  display: flex;
+  flex: 1 1 360px;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-large);
+  background-color: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px);
+  transition: border-color 0.2s;
+}
+
+.review-card:hover {
+  border-color: rgba(15, 124, 122, 0.4);
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.review-card__photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.review-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-card__trip {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.review-card__stars {
+  display: flex;
+  gap: 2px;
+  color: #ff9a6e;
+}
+
+.review-card__stars .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.review-card__text {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.review-card__author {
+  margin-top: auto;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ===== 6. Заявка на подбор тура ===== */
+.callback {
+  margin-top: 140px;
+}
+
+.callback__inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 72px 64px;
+  border-radius: var(--radius-huge);
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--color-ink);
+}
+
+.callback__glow--left {
+  top: -240px;
+  left: -160px;
+  width: 560px;
+  height: 560px;
+}
+
+.callback__glow--right {
+  right: -140px;
+  bottom: -280px;
+  width: 520px;
+  height: 520px;
+}
+
+.callback__text {
+  position: relative;
+  display: flex;
+  flex: 1 1 440px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.callback__title {
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.callback__description {
+  max-width: 460px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--color-on-dark-muted);
+}
+
+.callback-form {
+  position: relative;
+  display: flex;
+  flex: 1 1 560px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.callback-form__field {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.callback-form__label {
+  font-size: 14px;
+  color: var(--color-on-dark-muted);
+}
+
+.callback-form__input {
+  width: 100%;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-small);
+  font-size: 16px;
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.callback-form__input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.callback-form__input:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.callback-form__input:focus {
+  outline: none;
+  border-color: #ffb27a;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* поле с ошибкой (класс ставит js/index.js) */
+.callback-form__input--error,
+.callback-form__input--error:focus {
+  border-color: #ff8a7a;
+}
+
+.callback-form__button {
+  padding: 19px 26px;
+}
+
+.callback-form__message {
+  flex: 1 0 100%;
+  min-height: 1.5em;
+  font-size: 15px;
+  color: #ffb27a;
+}
+
+.callback-form__message--success {
+  color: #7fe0d4;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 1100px) {
+  .hero__frame {
+    min-height: 760px;
+  }
+
+  .hero__title {
+    font-size: 64px;
+  }
+
+  /* на узких экранах точки мешают заголовку — листаем кнопками в талоне */
+  .hero__dots {
+    display: none;
+  }
+
+  .search-form__field {
+    flex-basis: 50%;
+  }
+
+  .search-form__field:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .search-form__field:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .search-form__submit {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* преимущества — друг под другом */
+  .benefits__item,
+  .benefits__item:first-child {
+    flex-basis: 100%;
+    padding: 16px 0;
+    border-left: 0;
+    border-top: 1.5px dashed var(--color-line-dark);
+  }
+
+  .benefits__item:first-child {
+    border-top: 0;
+  }
+
+  /* направления: ряды складываются в колонку */
+  .destinations__row {
+    flex-direction: column;
+  }
+
+  .destinations__row > .destination-card--large {
+    flex: none;
+    height: 520px;
+  }
+
+  .destinations__row > .destination-card:not(.destination-card--large) {
+    flex: none;
+  }
+
+  .catalog-promo {
+    flex: none;
+  }
+
+  .catalog-promo__side {
+    flex-basis: 100%;
+    padding: 0 40px 36px;
+  }
+
+  .callback__inner {
+    padding: 56px 40px;
+  }
+
+  .callback__title {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 8px;
+  }
+
+  .hero__frame {
+    gap: 28px;
+    min-height: 0;
+    padding: 120px 0 16px;
+    border-radius: var(--radius-large);
+  }
+
+  .hero__title {
+    font-size: 44px;
+  }
+
+  .hero__lead {
+    font-size: 17px;
+  }
+
+  .hero-pass {
+    width: 100%;
+  }
+
+  .hero-pass__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-form__field {
+    flex-basis: 100%;
+    padding: 14px 20px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .search-form__submit {
+    border-top: 0;
+  }
+
+  .search-form__input {
+    font-size: 17px;
+  }
+
+  .benefits {
+    margin-top: 32px;
+  }
+
+
+  .destinations,
+  .how-to,
+  .reviews {
+    padding-top: 88px;
+  }
+
+  .callback {
+    margin-top: 88px;
+  }
+
+  /* направления и отзывы — горизонтальная карусель со «щелчком» */
+  .destinations__layout,
+  .reviews__list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 14px;
+    margin-inline: -16px;
+    padding: 0 16px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .destinations__layout::-webkit-scrollbar,
+  .reviews__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .destinations__row,
+  .destinations__group {
+    display: contents;
+  }
+
+  .destinations__layout .destination-card,
+  .destinations__row > .destination-card--large,
+  .destinations__row > .destination-card:not(.destination-card--large),
+  .destinations__group .destination-card {
+    flex: 0 0 84%;
+    height: 420px;
+    scroll-snap-align: start;
+  }
+
+  .destination-card--large .destination-card__title {
+    font-size: 30px;
+  }
+
+  .catalog-promo {
+    flex: 0 0 84%;
+    min-height: 420px;
+    scroll-snap-align: start;
+  }
+
+  .catalog-promo__text {
+    flex-basis: 100%;
+    padding: 28px 24px;
+  }
+
+  .catalog-promo__title {
+    font-size: 26px;
+  }
+
+  .catalog-promo__side {
+    display: none;
+  }
+
+  .how-to__flight-path {
+    display: none;
+  }
+
+  .review-card {
+    flex: 0 0 86%;
+    padding: 24px;
+    scroll-snap-align: start;
+  }
+
+  .review-card__text {
+    font-size: 16px;
+  }
+
+  .callback__inner {
+    gap: 28px;
+    padding: 40px 22px;
+    border-radius: var(--radius-large);
+  }
+
+  .callback__text,
+  .callback-form {
+    flex-basis: 100%;
+  }
+
+  .callback__title {
+    font-size: 34px;
+  }
+
+  .callback__description {
+    font-size: 16px;
+  }
+
+  .callback-form__button {
+    width: 100%;
+  }
+}

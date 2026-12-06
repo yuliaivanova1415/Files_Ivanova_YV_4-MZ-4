@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирование подтверждено — Взлётная полоса</title>
+  <meta name="description" content="Бронирование тура подтверждено: посадочный талон, сумма оплаты и что будет дальше.">
+  <link rel="icon" href="img/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/confirm.css">
+</head>
+<body>
+  <svg class="visually-hidden" aria-hidden="true">
+  <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="icon-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="m22 3-9.5 18-2.5-8-8-2.5z"/><path d="m22 3-12 10"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="icon-plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+  <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Взлётная полоса — на главную">
+        <img class="logo__image" src="img/icons/logo.svg" width="40" height="40" alt="">
+        <span class="logo__text">Взлётная полоса</span>
+      </a>
+      <nav class="main-nav" aria-label="Основное меню">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="catalog.html">Туры</a></li>
+          <li><a class="main-nav__link" href="index.html#tours">Направления</a></li>
+          <li><a class="main-nav__link" href="index.html#how">Как забронировать</a></li>
+          <li><a class="main-nav__link" href="index.html#reviews">Отзывы</a></li>
+          <li><a class="main-nav__link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <a class="header-phone" href="tel:88000000000"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>8 800 000-00-00</a>
+        <button class="burger-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="#icon-burger"></use></svg></button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="glow glow--teal mobile-menu__glow mobile-menu__glow--left"></div>
+      <div class="glow glow--peach mobile-menu__glow mobile-menu__glow--right"></div>
+      <div class="mobile-menu__header">
+        <a class="logo" href="index.html">
+          <img class="logo__image" src="img/icons/logo.svg" width="36" height="36" alt="">
+          <span class="logo__text">Взлётная полоса</span>
+        </a>
+        <button class="mobile-menu__close" type="button" aria-label="Закрыть меню"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Мобильное меню">
+        <ul>
+          <li><a class="mobile-menu__link" href="catalog.html">Туры <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="index.html#tours">Направления <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="index.html#how">Как забронировать <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="index.html#reviews">Отзывы <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+          <li><a class="mobile-menu__link" href="#contacts">Контакты <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__footer">
+        <a class="mobile-menu__phone" href="tel:88000000000">
+          <span class="mobile-menu__phone-hint">Ежедневно, 9:00–21:00</span>
+          <span class="mobile-menu__phone-number">8 800 000-00-00</span>
+        </a>
+        <div class="mobile-menu__messengers">
+          <a class="messenger-link" href="https://t.me/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg>Telegram</a>
+          <a class="messenger-link" href="https://wa.me/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>WhatsApp</a>
+        </div>
+        <a class="button button--sunset button--large" href="catalog.html">Подобрать тур</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page confirm-page">
+    <div class="glow glow--teal confirm-page__glow confirm-page__glow--first"></div>
+    <div class="glow glow--peach confirm-page__glow confirm-page__glow--second"></div>
+
+    <section class="container confirm-hero-section" aria-labelledby="confirm-title">
+      <!-- первый экран с фото крыла самолёта -->
+      <div class="confirm-hero">
+        <img class="confirm-hero__image" src="img/confirm/wing.jpg" width="1800" height="1200" alt="">
+        <div class="glow glow--teal confirm-hero__glow confirm-hero__glow--left"></div>
+        <div class="glow glow--peach confirm-hero__glow confirm-hero__glow--right"></div>
+        <div class="confirm-hero__content">
+          <span class="confirm-hero__badge"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+          <h1 class="page-title confirm-hero__title" id="confirm-title">Бронирование подтверждено<span data-passenger-greeting>, Анна</span></h1>
+          <p class="confirm-hero__text">Посадочный талон и ваучер отправили на вашу почту. Сохраните номер брони — он понадобится менеджеру.</p>
+        </div>
+      </div>
+
+      <!-- посадочный талон -->
+      <article class="boarding-pass" aria-labelledby="pass-title">
+        <div class="boarding-pass__main">
+          <div class="boarding-pass__header">
+            <div class="boarding-pass__brand">
+              <img class="logo__image" src="img/icons/logo.svg" width="32" height="32" alt="">
+              <h2 class="boarding-pass__title" id="pass-title">Посадочный талон</h2>
+            </div>
+            <span class="boarding-pass__number">Бронь VP-48213</span>
+          </div>
+
+          <div class="boarding-pass__route">
+            <p class="boarding-pass__airport">
+              <strong class="boarding-pass__code">LED</strong>
+              <span class="boarding-pass__city">Санкт-Петербург</span>
+            </p>
+            <span class="boarding-pass__path" aria-hidden="true">
+              <span class="boarding-pass__dash"></span>
+              <svg class="icon icon--filled icon--plane boarding-pass__plane" aria-hidden="true"><use href="#icon-plane"></use></svg>
+              <span class="boarding-pass__dash"></span>
+            </span>
+            <p class="boarding-pass__airport boarding-pass__airport--arrival">
+              <strong class="boarding-pass__code" data-pass="code">HKT</strong>
+              <span class="boarding-pass__city" data-pass="city">Пхукет</span>
+            </p>
+          </div>
+
+          <dl class="pass-details">
+            <div class="pass-details__item"><dt>Пассажиры</dt><dd data-pass="passengers">Анна Смирнова + 1</dd></div>
+            <div class="pass-details__item"><dt>Вылет</dt><dd data-pass="departure">11 декабря, пт</dd></div>
+            <div class="pass-details__item"><dt>Возвращение</dt><dd data-pass="return">23 декабря, ср</dd></div>
+            <div class="pass-details__item"><dt>Отель</dt><dd data-pass="hotel">Kata Beach Resort 4★</dd></div>
+            <div class="pass-details__item"><dt>Номер</dt><dd data-pass="room">Deluxe, вид на сад</dd></div>
+            <div class="pass-details__item"><dt>Питание</dt><dd data-pass="meal">Завтраки</dd></div>
+          </dl>
+        </div>
+
+        <!-- отрывной «корешок» с QR-кодом -->
+        <div class="boarding-pass__stub">
+          <svg class="boarding-pass__qr" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h11v1h-11zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h3v1h-3zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM13 2h2v1h-2zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h3v1h-3zM11 3h4v1h-4zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h2v1h-2zM10 4h2v1h-2zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h2v1h-2zM10 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h7v1h-7zM2 7h3v1h-3zM8 7h1v1h-1zM11 7h1v1h-1zM13 7h2v1h-2zM16 7h2v1h-2zM0 8h1v1h-1zM3 8h5v1h-5zM10 8h1v1h-1zM17 8h3v1h-3zM0 9h1v1h-1zM2 9h1v1h-1zM6 9h4v1h-4zM12 9h2v1h-2zM15 9h3v1h-3zM19 9h2v1h-2zM0 10h1v1h-1zM2 10h2v1h-2zM5 10h1v1h-1zM8 10h3v1h-3zM12 10h1v1h-1zM14 10h1v1h-1zM19 10h2v1h-2zM4 11h1v1h-1zM9 11h1v1h-1zM12 11h3v1h-3zM16 11h1v1h-1zM18 11h1v1h-1zM1 12h6v1h-6zM11 12h3v1h-3zM16 12h3v1h-3zM20 12h1v1h-1zM1 13h2v1h-2zM6 13h4v1h-4zM15 13h2v1h-2zM19 13h1v1h-1zM0 14h7v1h-7zM10 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM18 14h2v1h-2zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h2v1h-2zM12 15h1v1h-1zM15 15h3v1h-3zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h2v1h-2zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h2v1h-2zM9 17h1v1h-1zM11 17h2v1h-2zM16 17h1v1h-1zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h2v1h-2zM11 18h1v1h-1zM14 18h1v1h-1zM17 18h2v1h-2zM20 18h1v1h-1zM0 19h1v1h-1zM6 19h3v1h-3zM12 19h1v1h-1zM14 19h2v1h-2zM19 19h2v1h-2zM0 20h7v1h-7zM8 20h2v1h-2zM11 20h1v1h-1zM15 20h2v1h-2zM20 20h1v1h-1z"/></svg>
+          <dl class="payment-info">
+            <div class="payment-info__row"><dt>Оплачено</dt><dd data-pass="paid">59 560 ₽</dd></div>
+            <div class="payment-info__row" data-pass="rest-row"><dt>К доплате до 1 дек</dt><dd data-pass="rest">238 240 ₽</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <div class="confirm-actions">
+        <button class="button button--sunset confirm-actions__button" type="button" data-print><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>Сохранить талон в PDF</button>
+        <button class="button button--ghost confirm-actions__button" type="button" data-calendar><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>Добавить в календарь</button>
+        <a class="button button--outline confirm-actions__button" href="index.html">На главную</a>
+      </div>
+    </section>
+
+    <!-- ===== Что дальше ===== -->
+    <section class="container next-steps" aria-labelledby="next-title">
+      <h2 class="section-title" id="next-title">Что будет дальше</h2>
+      <ol class="next-steps__list">
+        <li class="next-step glass-panel">
+          <span class="next-step__when">Сегодня</span>
+          <h3 class="card-title">Документы на почте</h3>
+          <p class="next-step__text">Ваучер, договор и памятка туриста придут в течение часа после оплаты.</p>
+        </li>
+        <li class="next-step glass-panel" data-pass="rest-step">
+          <span class="next-step__when">До 1 декабря</span>
+          <h3 class="card-title">Доплата за тур</h3>
+          <p class="next-step__text">Оставшиеся <span data-pass="rest-text">238 240 ₽</span> можно внести в личном кабинете картой или через СБП.</p>
+        </li>
+        <li class="next-step glass-panel">
+          <span class="next-step__when">За 3 дня до вылета</span>
+          <h3 class="card-title">Время вылета и трансфера</h3>
+          <p class="next-step__text">Пришлём маршрут-квитанцию и номер встречающего гида на месте.</p>
+        </li>
+      </ol>
+
+      <div class="manager-card">
+        <div class="glow glow--teal manager-card__glow"></div>
+        <div class="manager-card__person">
+          <span class="manager-card__avatar" aria-hidden="true">ЕВ</span>
+          <p class="manager-card__text">
+            <strong class="manager-card__name">Ваш менеджер — Екатерина</strong>
+            <span class="manager-card__hint">Отвечает в Telegram, WhatsApp и по телефону, 9:00–21:00</span>
+          </p>
+        </div>
+        <a class="button button--sunset manager-card__button" href="https://t.me/" target="_blank" rel="noopener">Написать менеджеру</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__column site-footer__about">
+          <a class="logo" href="index.html">
+            <img class="logo__image" src="img/icons/logo.svg" width="40" height="40" alt="">
+            <span class="logo__text">Взлётная полоса</span>
+          </a>
+          <p class="site-footer__text">Туры из Санкт-Петербурга по России и за рубеж с онлайн-бронированием и электронным ваучером.</p>
+        </div>
+        <nav class="site-footer__column" aria-label="Туристам">
+          <h2 class="site-footer__title">Туристам</h2>
+          <a class="site-footer__link" href="catalog.html">Каталог туров</a>
+          <a class="site-footer__link" href="index.html#how">Как забронировать</a>
+          <a class="site-footer__link" href="booking.html">Оплата и возврат</a>
+          <a class="site-footer__link" href="tour.html">Визы и документы</a>
+        </nav>
+        <nav class="site-footer__column" aria-label="Компания">
+          <h2 class="site-footer__title">Компания</h2>
+          <a class="site-footer__link" href="index.html#top">О нас</a>
+          <a class="site-footer__link" href="index.html#reviews">Отзывы</a>
+          <a class="site-footer__link" href="#contacts">Политика конфиденциальности</a>
+        </nav>
+        <div class="site-footer__column">
+          <h2 class="site-footer__title">Контакты</h2>
+          <a class="site-footer__phone" href="tel:88000000000">8 800 000-00-00</a>
+          <a class="site-footer__link" href="mailto:hello@example.com">hello@example.com</a>
+          <span class="site-footer__link">Санкт-Петербург, [адрес офиса]</span>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 «Взлётная полоса». Учебный проект.</span>
+        <span>Фото: Unsplash</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/tours-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/confirm.js"></script>
+</body>
+</html>
